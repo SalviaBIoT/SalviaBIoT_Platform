@@ -5,14 +5,14 @@ type TonoBadge = "optimal" | "warning" | "critical" | "info" | "neutral";
 
 const ESTILOS_TONO: Record<TonoBadge, string> = {
   optimal:
-    "bg-[var(--status-optimal-soft)] text-[var(--status-optimal)] border-[color-mix(in_srgb,var(--status-optimal)_30%,transparent)]",
+    "bg-[var(--status-optimal-soft)] text-[var(--status-optimal)] border-[color-mix(in_srgb,var(--status-optimal)_40%,transparent)]",
   warning:
-    "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-[color-mix(in_srgb,var(--status-warning)_30%,transparent)]",
+    "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-[color-mix(in_srgb,var(--status-warning)_40%,transparent)]",
   critical:
-    "bg-[var(--status-critical-soft)] text-[var(--status-critical)] border-[color-mix(in_srgb,var(--status-critical)_32%,transparent)]",
-  info: "bg-[var(--status-info-soft)] text-[var(--status-info)] border-[color-mix(in_srgb,var(--status-info)_30%,transparent)]",
+    "bg-[var(--status-critical-soft)] text-[var(--status-critical)] border-[color-mix(in_srgb,var(--status-critical)_42%,transparent)]",
+  info: "bg-[var(--status-info-soft)] text-[var(--status-info)] border-[color-mix(in_srgb,var(--status-info)_40%,transparent)]",
   neutral:
-    "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border-subtle)]",
+    "bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-strong)]",
 };
 
 export function Badge({

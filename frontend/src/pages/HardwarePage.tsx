@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Clock,
   Cpu,
@@ -373,7 +373,7 @@ export function HardwarePage() {
               <button
                 type="submit"
                 disabled={ingiriendoTramas}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 {ingiriendoTramas ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -482,7 +482,7 @@ export function HardwarePage() {
                           importandoRuta === a.ruta_archivo
                         }
                         onClick={() => void handleImportarArchivo(a.ruta_archivo)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                        className="inline-flex items-center gap-1 rounded-lg btn-brand-primary px-2.5 py-1.5 text-[11px] font-semibold disabled:opacity-45"
                       >
                         <HardDriveDownload className="h-3 w-3" aria-hidden="true" />
                         {importandoRuta === a.ruta_archivo

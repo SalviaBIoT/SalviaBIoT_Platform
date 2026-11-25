@@ -1,7 +1,19 @@
-# Roadmap Etapa 2 — Futuras y Próximas Mejoras de AquaTerra Matrix
+# Roadmap Etapa 2 — Próximas Mejoras e Implementaciones (`SalviaBIoT_Platform`)
 
-**Punto de Partida:** Checkpoint `v6.0.0` (Etapa 1 estabilizada)  
-**Objetivo de la Etapa 2:** Pasar de consola de monitoreo y diagnóstico asistido a **telemetría bidireccional en campo, inferencia bioacústica/agronómica avanzada y copiloto con ejecución de herramientas y streaming.**
+**Punto de Partida:** Checkpoint `v6.1.0-frontend` (2026-11-24 — Etapa 1 estabilizada + Transición Visual `brand-tokens.json` v1.2 completada)  
+**Objetivo de la Etapa 2:** Consolidar el backend bajo identidad `salviabiot` + estaciones `ADR-EMP-002` + **Savia**, y evolucionar hacia **telemetría bidireccional en campo (`Savia Link`), inferencia bioacústica/agronómica avanzada y copiloto con ejecución de herramientas y streaming.**
+
+---
+
+## 0. Fase Inmediata — Cierre Backend, Bloque B y Módulo Savia (Prioridad 1)
+
+1. **Commit de Cierre Frontend (`REP-SW-004`):**
+   - Commitear los cambios de transición visual en `SalviaBIoT_Platform` tras validar `ruff check .` y `pytest -m "not gui" -ra`.
+2. **Refactorización Interna `aquaterra/` → `salviabiot/`:**
+   - Renombrar el paquete Python y sus ~100 imports/tests, manteniendo migración transparente de `data/runtime/aquaterra.db`.
+3. **Modelado de Estaciones Bloque B (`ADR-EMP-002`) y Módulo Savia:**
+   - Incorporar los 4 dominios oficiales (`TRB` TerraBit, `YKU` Yaku, `WYR` Wayra, `APU` Apu Montaña) y la nomenclatura `[DOMINIO]-[ENERGÍA]-[MENSAJERO]-[ID]`.
+   - Implementar el motor backend de **Savia (*Sabiduría de la Tierra*)** y conectarlo con `frontend/src/components/common/SaviaAvatar.tsx`.
 
 ---
 

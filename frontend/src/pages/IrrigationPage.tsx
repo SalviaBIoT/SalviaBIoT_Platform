@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -579,7 +579,7 @@ export function IrrigationPage() {
                     <button
                       type="submit"
                       disabled={!puedeOperar || enviandoRiego}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                      className="inline-flex items-center gap-1.5 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-45"
                     >
                       {enviandoRiego && (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

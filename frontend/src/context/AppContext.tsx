@@ -35,7 +35,7 @@ const TITULOS_VISTA: Record<VistaId, string> = {
   telemetria: "Telemetría y Analítica",
   parcelas: "Parcelas y Cultivos",
   riego: "Control de Riego",
-  copiloto: "Mandarino IA",
+  copiloto: "Mandarín IA",
   hardware: "Hardware de Campo",
   config: "Configuración del Sistema",
 };
@@ -167,9 +167,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Actualizar <title> por vista para navegación accesible
   useEffect(() => {
     if (!usuario) {
-      document.title = "Iniciar Sesión · SalviaBIoT";
+      document.title = "Iniciar Sesión · SalviaBIoT Platform";
     } else {
-      document.title = `${TITULOS_VISTA[vistaActiva]} · SalviaBIoT`;
+      document.title = `${TITULOS_VISTA[vistaActiva]} · SalviaBIoT Platform`;
     }
   }, [usuario, vistaActiva]);
 

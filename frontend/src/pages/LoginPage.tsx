@@ -1,19 +1,46 @@
 import { useState, type FormEvent } from "react";
 import {
   AlertCircle,
+  ArrowRight,
   Eye,
   EyeOff,
   Loader2,
   Moon,
-  Radio,
-  ShieldCheck,
-  Sprout,
   Sun,
-  WifiOff,
 } from "lucide-react";
-import heroRiego from "../assets/paisajeriego.png";
 import { useApp } from "../context/AppContext";
 import { ApiError } from "../lib/api";
+
+const LINEAS_MODULARES = [
+  {
+    code: "TRB",
+    name: "TerraBit",
+    domain: "Suelo",
+    icon: "/brand/TRB_TerraBit_Oscuro.svg",
+    color: "#AD703B",
+  },
+  {
+    code: "YKU",
+    name: "Yaku",
+    domain: "Agua",
+    icon: "/brand/YKU_Yaku_Oscuro.svg",
+    color: "#38BDF8",
+  },
+  {
+    code: "WYR",
+    name: "Wayra",
+    domain: "Aire",
+    icon: "/brand/WYR_Wayra_Oscuro.svg",
+    color: "#CBD5E1",
+  },
+  {
+    code: "APU",
+    name: "Apu",
+    domain: "Montaña",
+    icon: "/brand/APU_Apu_Oscuro.svg",
+    color: "#10B981",
+  },
+] as const;
 
 export function LoginPage() {
   const { login, temaEfectivo, alternarTemaRapido } = useApp();
@@ -31,9 +58,7 @@ export function LoginPage() {
       ? "Ingresa tu identificador de usuario."
       : "";
   const errorClave =
-    tocadoClave && !clave
-      ? "Ingresa tu contraseña de acceso."
-      : "";
+    tocadoClave && !clave ? "Ingresa tu contraseña de acceso." : "";
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,7 +78,7 @@ export function LoginPage() {
         setErrorBanner(err.detail);
       } else {
         setErrorBanner(
-          "No se pudo conectar con el servidor local de SalviaBIoT."
+          "No se pudo conectar con la plataforma SalviaBIoT. Intenta nuevamente."
         );
       }
     } finally {
@@ -63,89 +88,132 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] lg:flex-row">
-      {/* Columna izquierda: Paisaje Bio-Tech con gradiente Obsidian */}
-      <aside className="relative flex min-h-[260px] flex-col justify-between overflow-hidden lg:min-h-dvh lg:w-[56%] p-7 sm:p-10 lg:p-14">
+      {/* Columna izquierda: Portada Hero limpia y luminosa sin opacar el ecosistema */}
+      <aside className="relative flex min-h-[360px] flex-col justify-between overflow-hidden p-7 sm:p-10 lg:min-h-dvh lg:w-[58%] lg:p-12 xl:p-14">
         <img
-          src={heroRiego}
-          alt="Sistema de riego de precisión y sensores ambientales en parcela agrícola"
-          className="absolute inset-0 h-full w-full object-cover"
+          src="/brand/SalviaBIoT_Login_Hero_1024x1024.jpg"
+          alt="Estación de telemetría biológica SalviaBIoT en ecosistema vivo andino"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        {/* Degradado localizado solo en bordes superior e inferior para dejar respirar la fotografía */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(11,17,23,0.44) 0%, rgba(11,17,23,0.02) 24%, rgba(11,17,23,0.06) 52%, rgba(11,17,23,0.78) 100%)",
+          }}
         />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(155deg, rgba(10,14,12,0.88) 0%, rgba(17,24,20,0.62) 48%, rgba(10,14,12,0.92) 100%)",
+              "radial-gradient(ellipse at 18% 82%, rgba(11,17,23,0.52) 0%, rgba(11,17,23,0) 68%)",
           }}
         />
 
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 backdrop-blur-md">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300">
-              <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <span className="text-xs font-extrabold tracking-wide text-white">
-              SALVIA<span className="text-emerald-400">BIoT</span>{" "}
-              <span className="font-mono font-semibold text-white/80">· v6.0</span>
-            </span>
+        {/* Barra superior de identidad */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          {/* Medallón circular con Isotipo + cinta lateral naciente con SalviaBIoT */}
+          <div className="group inline-flex items-center">
+            <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#10B981]/50 bg-[#0B1117]/92 shadow-[0_8px_28px_rgba(11,17,23,0.7),0_0_24px_rgba(16,185,129,0.24)] ring-1 ring-white/15 backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+              <img
+                src="/brand/SalviaBIoT_Isotipo_Oscuro.svg"
+                alt="Isotipo SalviaBIoT"
+                className="h-12 w-12 object-contain drop-shadow-[0_2px_8px_rgba(16,185,129,0.3)]"
+              />
+            </div>
+            <div className="-ml-6 flex items-center rounded-r-full border-y border-r border-white/15 bg-[#0B1117]/76 py-2.5 pl-9 pr-6 shadow-lg backdrop-blur-md">
+              <span className="text-xl font-bold tracking-tight text-[#F8FAFC]">
+                Salvia<span className="font-extrabold text-[#10B981]">BIoT</span>
+              </span>
+            </div>
           </div>
 
-          <span className="hidden rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-200 backdrop-blur-md sm:inline-flex">
-            Biological Internet of Things
-          </span>
+          {/* Insignia BIoT · Biological Internet of Things */}
+          <div className="hidden items-center gap-3.5 rounded-full border border-[#10B981]/35 bg-[#0B1117]/78 px-4.5 py-2.5 shadow-lg backdrop-blur-md sm:inline-flex">
+            <span className="rounded-lg border border-[#10B981]/45 bg-gradient-to-br from-[#059669]/40 to-[#10B981]/20 px-3 py-0.5 font-sans text-sm font-extrabold tracking-tight text-[#10B981] shadow-inner">
+              BIoT
+            </span>
+            <span aria-hidden="true" className="h-4.5 w-px bg-white/15" />
+            <span className="text-sm font-medium tracking-wide text-[#F1F5F9]">
+              <strong className="font-bold text-[#10B981]">B</strong>iological{" "}
+              <strong className="font-bold text-[#10B981]">I</strong>nternet{" "}
+              <strong className="font-bold text-[#10B981]">o</strong>f{" "}
+              <strong className="font-bold text-[#10B981]">T</strong>hings
+            </span>
+          </div>
         </div>
 
-        <div className="relative z-10 my-auto max-w-xl py-8 lg:py-0">
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-            Telemetría Biológica &amp; Inteligencia Ambiental de Precisión
+        {/* Bloque narrativo inferior (deja libre el centro de la foto hero) */}
+        <div className="relative z-10 mt-auto max-w-2xl pt-24 lg:pt-0">
+          <div className="stagger-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1117]/55 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F8FAFC] shadow-md backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+            </span>
+            De Sensores a Decisiones
+          </div>
+
+          <h1 className="stagger-2 mt-3 text-3xl font-bold tracking-tight text-[#F8FAFC] drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:text-4xl lg:text-[2.95rem] lg:leading-[1.08]">
+            Inteligencia Ambiental
+            <br />
+            de Precisión
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-emerald-50/80 sm:text-base">
-            Infraestructura Local-First para escuchar, interpretar y proteger
-            ecosistemas vivos y cultivos regenerativos mediante estaciones de
-            campo, analítica bio-física y actuación hidráulica verificada.
+
+          <p className="stagger-3 mt-3.5 max-w-xl text-sm leading-relaxed text-[#F8FAFC]/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-base">
+            Escuchamos el pulso de los ecosistemas vivos y los cultivos
+            regenerativos para transformar los datos de la tierra en decisiones
+            precisas.
           </p>
 
-          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/12 bg-black/40 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                5 Candados Físicos
+          {/* Barra limpia de las 4 líneas modulares Bloque B */}
+          <div className="stagger-4 mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {LINEAS_MODULARES.map((linea) => (
+              <div
+                key={linea.code}
+                className="flex items-center gap-2.5 rounded-xl border border-white/12 bg-[#0B1117]/60 px-3 py-2.5 backdrop-blur-md transition-colors hover:border-white/25 hover:bg-[#0B1117]/75"
+              >
+                <img
+                  src={linea.icon}
+                  alt={linea.name}
+                  className="h-8 w-8 shrink-0 object-contain"
+                />
+                <div className="min-w-0 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate text-xs font-bold text-[#F8FAFC]">
+                      {linea.name}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-1 text-[10px]">
+                    <span
+                      className="font-mono font-bold tracking-wider"
+                      style={{ color: linea.color }}
+                    >
+                      {linea.code}
+                    </span>
+                    <span className="text-white/40">·</span>
+                    <span className="text-[#94A3B8]">{linea.domain}</span>
+                  </div>
+                </div>
               </div>
-              <p className="mt-1 text-xs text-white/70">
-                Enclavamiento por lluvia, saturación, volumen, energía y bomba.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/12 bg-black/40 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                <Radio className="h-4 w-4 shrink-0" aria-hidden="true" />
-                4 Líneas Bio-IoT
-              </div>
-              <p className="mt-1 text-xs text-white/70">
-                TerraBit Station, InBeersa, Sigatoka y Conservación de Páramos.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/12 bg-black/40 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Rural Offline-First
-              </div>
-              <p className="mt-1 text-xs text-white/70">
-                SQLite WAL local, importación MicroSD e IA modular resiliente.
-              </p>
-            </div>
+            ))}
           </div>
-        </div>
 
-        <footer className="relative z-10 text-xs text-white/60">
-          SalviaBIoT · Reciprocidad Tecnológica &amp; Conservación · Pereira,
-          Colombia
-        </footer>
+          <footer className="mt-6 text-xs text-[#F8FAFC]/65">
+            SalviaBIoT · Reciprocidad Tecnológica &amp; Conservación · Pereira,
+            Colombia
+          </footer>
+        </div>
       </aside>
 
-      {/* Columna derecha: Formulario de acceso limpio */}
+      {/* Columna derecha: Acceso editorial con presencia de marca */}
       <main
         id="main-content"
-        className="relative flex flex-1 flex-col justify-center px-6 py-10 sm:px-12 lg:px-16"
+        className={`relative flex flex-1 flex-col justify-center border-t border-[var(--border-subtle)] px-6 py-10 sm:px-12 lg:border-l lg:border-t-0 lg:px-14 xl:px-16 ${
+          temaEfectivo === "light" ? "bg-[#FFFFFF]" : "bg-[var(--bg-canvas)]"
+        }`}
       >
         <div className="absolute right-6 top-6">
           <button
@@ -166,17 +234,27 @@ export function LoginPage() {
           </button>
         </div>
 
-        <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
-              <Sprout className="h-5 w-5" aria-hidden="true" />
+        <div className="mx-auto w-full max-w-[400px]">
+          {/* Wordmark Principal Oficial (PNG Alta Resolución con Outfit exacto) */}
+          <div className="mb-7">
+            <div className="-mx-6 -mt-8 mb-1 overflow-hidden">
+              <img
+                src={
+                  temaEfectivo === "dark"
+                    ? "/brand/SalviaBIoT_Wordmark_Principal_Oscuro_Transparente.png"
+                    : "/brand/SalviaBIoT_Wordmark_Editorial_Claro_Transparente.png"
+                }
+                alt="SalviaBIoT — De Sensores a Decisiones"
+                className="h-auto w-full scale-[1.08] object-contain"
+              />
             </div>
-            <h2 className="mt-5 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Acceso a Salvia<span className="text-[var(--accent-primary)]">BIoT</span>
+
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Bienvenido a tu ecosistema
             </h2>
-            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-              Inicia sesión con tu cuenta operativa para gestionar estaciones
-              TerraBit Station, ecosistemas, parcelas y actuadores.
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Inicia sesión para monitorear tus estaciones, analizar el entorno
+              y tomar decisiones en tiempo real.
             </p>
           </div>
 
@@ -199,7 +277,7 @@ export function LoginPage() {
                 htmlFor="login-usuario"
                 className="text-sm font-medium text-[var(--text-primary)]"
               >
-                Usuario <span aria-hidden="true">*</span>
+                Usuario <span className="text-[#10B981]" aria-hidden="true">*</span>
               </label>
               <input
                 id="login-usuario"
@@ -219,11 +297,17 @@ export function LoginPage() {
                 onBlur={() => setTocadoUsuario(true)}
                 aria-invalid={Boolean(errorUsuario)}
                 aria-describedby={errorUsuario ? "login-usuario-err" : undefined}
-                placeholder="Ej. admin o operador"
-                className={`at-input min-h-[44px] w-full rounded-xl border bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors ${
+                placeholder="Tu usuario"
+                className={`at-input min-h-[46px] w-full rounded-xl border px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 ${
+                  temaEfectivo === "light"
+                    ? "bg-[#F1F5F9]/85 shadow-[inset_0_1px_2px_rgba(15,23,42,0.05)] focus:bg-[#FFFFFF]"
+                    : "bg-[var(--bg-surface)]"
+                } ${
                   errorUsuario
                     ? "user-invalid-fallback border-[var(--status-critical)]"
-                    : "border-[var(--border-strong)] focus:border-[var(--accent-primary)]"
+                    : temaEfectivo === "light"
+                    ? "border-[#CBD5E1] hover:border-[#94A3B8] focus:border-[#059669]"
+                    : "border-[var(--border-strong)] focus:border-[#10B981]"
                 }`}
               />
               {errorUsuario && (
@@ -242,7 +326,8 @@ export function LoginPage() {
                 htmlFor="login-clave"
                 className="text-sm font-medium text-[var(--text-primary)]"
               >
-                Contraseña <span aria-hidden="true">*</span>
+                Contraseña{" "}
+                <span className="text-[#10B981]" aria-hidden="true">*</span>
               </label>
               <div className="relative">
                 <input
@@ -261,10 +346,16 @@ export function LoginPage() {
                   aria-invalid={Boolean(errorClave)}
                   aria-describedby={errorClave ? "login-clave-err" : undefined}
                   placeholder="••••••••"
-                  className={`at-input min-h-[44px] w-full rounded-xl border bg-[var(--bg-surface)] py-2.5 pl-3.5 pr-11 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors ${
+                  className={`at-input min-h-[46px] w-full rounded-xl border py-2.5 pl-4 pr-11 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:outline-none focus:ring-2 focus:ring-[#10B981]/25 ${
+                    temaEfectivo === "light"
+                      ? "bg-[#F1F5F9]/85 shadow-[inset_0_1px_2px_rgba(15,23,42,0.05)] focus:bg-[#FFFFFF]"
+                      : "bg-[var(--bg-surface)]"
+                  } ${
                     errorClave
                       ? "user-invalid-fallback border-[var(--status-critical)]"
-                      : "border-[var(--border-strong)] focus:border-[var(--accent-primary)]"
+                      : temaEfectivo === "light"
+                      ? "border-[#CBD5E1] hover:border-[#94A3B8] focus:border-[#059669]"
+                      : "border-[var(--border-strong)] focus:border-[#10B981]"
                   }`}
                 />
                 <button
@@ -276,7 +367,7 @@ export function LoginPage() {
                       ? "Ocultar contraseña"
                       : "Mostrar contraseña"
                   }
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                 >
                   {mostrarClave ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -299,27 +390,30 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={enviando}
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#10B981]/40 bg-gradient-to-r from-[#059669] to-[#10B981] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(5,150,105,0.28)] transition-all hover:from-[#047857] hover:to-[#059669] hover:shadow-[0_10px_28px_rgba(16,185,129,0.34)] active:scale-[0.99] disabled:opacity-60"
             >
               {enviando ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Verificando credenciales…
+                  Verificando acceso…
                 </>
               ) : (
-                "Ingresar al Panel Operativo"
+                <>
+                  Ingresar a SalviaBIoT
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </>
               )}
             </button>
           </form>
 
-          <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-xs text-[var(--text-secondary)]">
-            <span className="font-semibold text-[var(--text-primary)]">
-              Entorno Local SQLite WAL:
-            </span>{" "}
-            Sesión segura con cookie <code className="font-mono">HttpOnly</code>{" "}
-            y aislamiento de roles (<code className="font-mono">admin</code>,{" "}
-            <code className="font-mono">operador</code>,{" "}
-            <code className="font-mono">lector</code>).
+          <div className="mt-8 flex items-center justify-between border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-muted)]">
+            <span>Plataforma de Inteligencia Ambiental</span>
+            <span className="font-mono text-[11px] font-medium text-[var(--accent-primary)]">
+              De Sensores a Decisiones
+            </span>
           </div>
         </div>
       </main>

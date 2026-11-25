@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Bot,
   Cloud,
@@ -468,7 +468,7 @@ export function SettingsPage() {
                   <button
                     type="submit"
                     disabled={!esAdmin || guardandoConectores}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                    className="inline-flex items-center gap-2 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-45"
                   >
                     <Save className="h-3.5 w-3.5" aria-hidden="true" />
                     {guardandoConectores ? "Guardando…" : "Guardar conectores"}
@@ -610,7 +610,7 @@ export function SettingsPage() {
                   <button
                     type="submit"
                     disabled={!esAdmin || guardandoConectores}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                    className="inline-flex items-center gap-2 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-45"
                   >
                     <Save className="h-3.5 w-3.5" aria-hidden="true" />
                     Guardar IA
@@ -661,7 +661,7 @@ export function SettingsPage() {
                       type="button"
                       disabled={!esAdmin || cambiandoWorker}
                       onClick={() => void handleToggleWorker(true)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[var(--accent-contrast)] disabled:opacity-45"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl btn-brand-primary px-4 text-xs font-semibold disabled:opacity-45"
                     >
                       <Play className="h-3.5 w-3.5" aria-hidden="true" />
                       Iniciar worker
@@ -763,7 +763,7 @@ export function SettingsPage() {
                   <button
                     type="submit"
                     disabled={!esAdmin || creandoEst}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-45"
                   >
                     {creandoEst && (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -864,7 +864,7 @@ export function SettingsPage() {
                   <button
                     type="submit"
                     disabled={!esAdmin || creandoUsuario}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-45"
                   >
                     <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                     {creandoUsuario ? "Creando…" : "Crear usuario"}
@@ -921,7 +921,7 @@ export function SettingsPage() {
                                     type="button"
                                     disabled={cambiandoClave}
                                     onClick={() => void handleCambiarClave(u.id)}
-                                    className="rounded-lg bg-[var(--accent-primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-contrast)] disabled:opacity-45"
+                                    className="rounded-lg btn-brand-primary px-2.5 py-1 text-[11px] font-semibold disabled:opacity-45"
                                   >
                                     {cambiandoClave ? "…" : "Guardar"}
                                   </button>

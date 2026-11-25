@@ -1,4 +1,4 @@
-import {
+﻿import {
   useCallback,
   useEffect,
   useMemo,
@@ -158,7 +158,7 @@ export function ChatMessageList({
           <button
             type="button"
             onClick={onCargarAnteriores}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[#f5b041]/50 hover:text-[#f5b041]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_50%,transparent)] hover:text-[var(--mandarino-highlight)]"
           >
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
             Ver mensajes anteriores ({cantidadOcultaArriba} más)

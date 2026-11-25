@@ -153,7 +153,7 @@ def _ejecutar_pywebview(url_base: str) -> None:
     perfil.mkdir(parents=True, exist_ok=True)
 
     webview.create_window(
-        title=f"SalviaBIoT v{__version__}",
+        title="SalviaBIoT Platform",
         url=url_base,
         width=1380,
         height=860,

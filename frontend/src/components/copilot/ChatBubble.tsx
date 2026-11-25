@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+﻿import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -50,10 +50,10 @@ const COMPONENTES_MARKDOWN = {
     <li className="leading-relaxed">{children}</li>
   ),
   strong: ({ children }: { children?: ReactNode }) => (
-    <strong className="font-semibold text-[#fb923c]">{children}</strong>
+    <strong className="font-semibold text-[var(--mandarino-ink)]">{children}</strong>
   ),
   h3: ({ children }: { children?: ReactNode }) => (
-    <h3 className="mt-2 mb-1 text-xs font-bold uppercase tracking-wider text-[#f5b041]">
+    <h3 className="mt-2 mb-1 text-xs font-bold uppercase tracking-wider text-[var(--mandarino-highlight)]">
       {children}
     </h3>
   ),
@@ -85,13 +85,13 @@ const COMPONENTES_MARKDOWN = {
     const esBloque = Boolean(className?.includes("language-")) || String(children).includes("\n");
     if (esBloque) {
       return (
-        <pre className="my-2 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[#070b09] p-3 font-mono text-[11px] leading-relaxed text-[#2ecc71]">
+        <pre className="my-2 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[#070b09] p-3 font-mono text-[11px] leading-relaxed text-[var(--domain-salvia)]">
           <code>{children}</code>
         </pre>
       );
     }
     return (
-      <code className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] text-[#f5b041]">
+      <code className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--mandarino-highlight)]">
         {children}
       </code>
     );
@@ -139,16 +139,16 @@ export function ChatBubble({
       >
         <div
           className={`max-w-[85%] space-y-1 sm:max-w-[78%] ${
-            destacado ? "rounded-2xl ring-2 ring-[#f5b041] ring-offset-2 ring-offset-[var(--bg-surface)]" : ""
+            destacado ? "rounded-2xl ring-2 ring-[var(--mandarino-highlight)] ring-offset-2 ring-offset-[var(--bg-surface)]" : ""
           }`}
         >
           {!agrupadoConAnterior && (
             <div className="flex items-center justify-end gap-1.5 text-[10px] text-[var(--text-muted)]">
               <span>{formatearFechaIso(m.tsIso)}</span>
-              <span className="font-semibold text-[#f5b041]">{primerNombre}</span>
+              <span className="font-semibold text-[var(--mandarino-highlight)]">{primerNombre}</span>
             </div>
           )}
-          <div className="rounded-2xl rounded-br-sm border border-[#f5b041]/35 bg-gradient-to-br from-[#f97316]/20 to-[#f5b041]/10 px-3.5 py-2.5 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm">
+          <div className="rounded-2xl rounded-br-sm border border-[color-mix(in_srgb,var(--mandarino-highlight)_35%,transparent)] bg-gradient-to-br from-[#f97316]/20 to-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm">
             {m.textoPrincipal}
           </div>
         </div>
@@ -241,9 +241,9 @@ export function ChatBubble({
         <div className="flex items-center justify-between gap-2">
           {!agrupadoConAnterior ? (
             <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
-              <span className="font-semibold text-[#fb923c]">Mandarino</span>
+              <span className="font-semibold text-[var(--mandarino-ink)]">Mandarino</span>
               {m.proveedor && (
-                <span className="rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] text-[#2ecc71]">
+                <span className="rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] text-[var(--domain-salvia)]">
                   {etiquetarProveedorIA(m.proveedor)}
                 </span>
               )}
@@ -267,10 +267,10 @@ export function ChatBubble({
               onClick={() => void handleCopiar()}
               title="Copiar texto"
               aria-label="Copiar texto"
-              className="inline-flex h-6 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 text-[10px] text-[var(--text-secondary)] hover:border-[#f5b041]/50 hover:text-[#f5b041]"
+              className="inline-flex h-6 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 text-[10px] text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_50%,transparent)] hover:text-[var(--mandarino-highlight)]"
             >
               {copiado ? (
-                <Check className="h-3 w-3 text-[#2ecc71]" aria-hidden="true" />
+                <Check className="h-3 w-3 text-[var(--domain-salvia)]" aria-hidden="true" />
               ) : (
                 <Copy className="h-3 w-3" aria-hidden="true" />
               )}
@@ -282,7 +282,7 @@ export function ChatBubble({
               onClick={() => onRegenerar(m)}
               title="Regenerar respuesta"
               aria-label="Regenerar respuesta"
-              className="inline-flex h-6 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 text-[10px] text-[var(--text-secondary)] hover:border-[#f97316]/50 hover:text-[#fb923c] disabled:opacity-45"
+              className="inline-flex h-6 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 text-[10px] text-[var(--text-secondary)] hover:border-[#f97316]/50 hover:text-[var(--mandarino-ink)] disabled:opacity-45"
             >
               <RefreshCw className="h-3 w-3" aria-hidden="true" />
               <span className="hidden sm:inline">Regenerar</span>
@@ -294,8 +294,8 @@ export function ChatBubble({
               aria-label="Ver JSON RAW"
               className={`inline-flex h-6 items-center gap-1 rounded-lg border px-1.5 text-[10px] transition-colors ${
                 mostrarRaw
-                  ? "border-[#2ecc71]/50 bg-[#2ecc71]/15 text-[#2ecc71]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#2ecc71]/40 hover:text-[#2ecc71]"
+                  ? "border-[color-mix(in_srgb,var(--domain-salvia)_50%,transparent)] bg-[color-mix(in_srgb,var(--domain-salvia)_15%,transparent)] text-[var(--domain-salvia)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--domain-salvia)_40%,transparent)] hover:text-[var(--domain-salvia)]"
               }`}
             >
               <Code2 className="h-3 w-3" aria-hidden="true" />
@@ -306,7 +306,7 @@ export function ChatBubble({
 
         <div
           className={`rounded-2xl rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm ${
-            destacado ? "ring-2 ring-[#f5b041]" : ""
+            destacado ? "ring-2 ring-[var(--mandarino-highlight)]" : ""
           }`}
         >
           <ReactMarkdown
@@ -319,8 +319,8 @@ export function ChatBubble({
           {m.recomendacion &&
             m.recomendacion.trim().length > 0 &&
             m.recomendacion.trim() !== "Evaluación generada por modelo IA." && (
-            <div className="mt-2.5 rounded-xl border-l-2 border-l-[#2ecc71] bg-[var(--bg-surface)] px-3 py-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#2ecc71]">
+            <div className="mt-2.5 rounded-xl border-l-2 border-l-[var(--domain-salvia)] bg-[var(--bg-surface)] px-3 py-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--domain-salvia)]">
                 Fundamento Agronómico
               </div>
               <ReactMarkdown
@@ -343,9 +343,9 @@ export function ChatBubble({
           )}
 
           {tieneAjustes && m.ajustesSeguros && (
-            <div className="mt-2.5 rounded-xl border border-[#f5b041]/35 bg-[#f5b041]/10 p-2.5 text-xs">
+            <div className="mt-2.5 rounded-xl border border-[color-mix(in_srgb,var(--mandarino-highlight)_35%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] p-2.5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#f5b041]">
+                <span className="font-semibold text-[var(--mandarino-highlight)]">
                   Calibración segura sugerida
                 </span>
                 {m.calibracionAplicadaId ? (
@@ -355,7 +355,7 @@ export function ChatBubble({
                     <button
                       type="button"
                       onClick={onVerCotas}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[#f5b041]"
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--mandarino-highlight)]"
                     >
                       Ver cotas
                     </button>
@@ -364,7 +364,7 @@ export function ChatBubble({
                         type="button"
                         disabled={!esAdmin || aplicandoId === m.interaccionId}
                         onClick={() => onAplicarPropuesta(m.interaccionId!)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#2ecc71] px-2.5 py-1 text-[11px] font-semibold text-[#062116] hover:brightness-110 disabled:opacity-45"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--domain-salvia)] px-2.5 py-1 text-[11px] font-semibold text-[#062116] hover:brightness-110 disabled:opacity-45"
                       >
                         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         {aplicandoId === m.interaccionId ? "Aplicando…" : "Aplicar"}
@@ -382,7 +382,7 @@ export function ChatBubble({
                     <span className="font-sans text-[var(--text-secondary)]">
                       {nombreLegibleVariable(clave)}
                     </span>
-                    <strong className="text-[#f5b041]">{val}</strong>
+                    <strong className="text-[var(--mandarino-highlight)]">{val}</strong>
                   </li>
                 ))}
               </ul>
@@ -391,7 +391,7 @@ export function ChatBubble({
 
           {((m.recortes?.length ?? 0) > 0 || (m.advertencias?.length ?? 0) > 0) && (
             <div className="mt-2.5 rounded-xl bg-[var(--status-warning-soft)] p-2 text-xs">
-              <div className="flex items-center gap-1 font-semibold text-[#f5b041]">
+              <div className="flex items-center gap-1 font-semibold text-[var(--mandarino-highlight)]">
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 Guardarraíl físico aplicado
               </div>
@@ -410,7 +410,7 @@ export function ChatBubble({
           )}
 
           {mostrarRaw && (
-            <pre className="mt-2.5 max-h-56 overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[#070b09] p-2.5 font-mono text-[10px] leading-relaxed text-[#2ecc71]">
+            <pre className="mt-2.5 max-h-56 overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[#070b09] p-2.5 font-mono text-[10px] leading-relaxed text-[var(--domain-salvia)]">
               {JSON.stringify(jsonRawObj, null, 2)}
             </pre>
           )}
@@ -432,7 +432,7 @@ export function ChatBubble({
                     onQuickReply(qr.prompt);
                   }
                 }}
-                className="inline-flex items-center gap-1 rounded-full border border-[#f5b041]/40 bg-[#f5b041]/10 px-2.5 py-1 text-[11px] font-medium text-[#f5b041] transition-colors hover:bg-[#f5b041]/20"
+                className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--mandarino-highlight)_40%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] px-2.5 py-1 text-[11px] font-medium text-[var(--mandarino-highlight)] transition-colors hover:bg-[color-mix(in_srgb,var(--mandarino-highlight)_20%,transparent)]"
               >
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 {qr.etiqueta}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -157,7 +157,7 @@ export function ProactiveBoundsPanel({
             {/* 1. Sugerencias Proactivas */}
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#f5b041]">
+                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--mandarino-highlight)]">
                   Sugerencias Proactivas
                 </h2>
                 <span className="font-mono text-[10px] text-[var(--text-muted)]">
@@ -166,7 +166,7 @@ export function ProactiveBoundsPanel({
               </div>
 
               {alertasEcosistema.length === 0 ? (
-                <div className="rounded-xl border border-[#2ecc71]/30 bg-[#2ecc71]/10 p-3 text-xs text-[var(--text-secondary)]">
+                <div className="rounded-xl border border-[color-mix(in_srgb,var(--domain-salvia)_30%,transparent)] bg-[color-mix(in_srgb,var(--domain-salvia)_10%,transparent)] p-3 text-xs text-[var(--text-secondary)]">
                   Sin alertas críticas activas. Todos los nodos operan en rango seguro.
                 </div>
               ) : (
@@ -183,7 +183,7 @@ export function ProactiveBoundsPanel({
                           entry.estacion.id
                         )
                       }
-                      className="w-full rounded-xl border border-[#f5b041]/40 bg-[#f5b041]/10 p-2.5 text-left transition-colors hover:border-[#f97316]"
+                      className="w-full rounded-xl border border-[color-mix(in_srgb,var(--mandarino-highlight)_40%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] p-2.5 text-left transition-colors hover:border-[#f97316]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
@@ -194,7 +194,7 @@ export function ProactiveBoundsPanel({
                       <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                         {limpiarTextoCopiloto(entry.diagnostico_resumen)}
                       </p>
-                      <span className="mt-1.5 inline-block text-[10px] font-semibold text-[#fb923c]">
+                      <span className="mt-1.5 inline-block text-[10px] font-semibold text-[var(--mandarino-ink)]">
                         Resolver con Mandarino →
                       </span>
                     </button>
@@ -206,7 +206,7 @@ export function ProactiveBoundsPanel({
             {/* 2. Soluciones y Calibraciones */}
             <div>
               <h2 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                <Wrench className="h-3.5 w-3.5 text-[#2ecc71]" aria-hidden="true" />
+                <Wrench className="h-3.5 w-3.5 text-[var(--domain-salvia)]" aria-hidden="true" />
                 Soluciones y Calibraciones
               </h2>
 
@@ -229,7 +229,7 @@ export function ProactiveBoundsPanel({
                         className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-semibold text-[#2ecc71]">
+                          <span className="font-mono font-semibold text-[var(--domain-salvia)]">
                             v{v.version} · {nomEst}
                           </span>
                           <span className="text-[10px] text-[var(--text-muted)]">
@@ -249,7 +249,7 @@ export function ProactiveBoundsPanel({
             {/* 3. Historial Reciente Agrupado por Secciones / Estación */}
             <div>
               <h2 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                <FolderKanban className="h-3.5 w-3.5 text-[#f5b041]" aria-hidden="true" />
+                <FolderKanban className="h-3.5 w-3.5 text-[var(--mandarino-highlight)]" aria-hidden="true" />
                 Historial Reciente por Sección
               </h2>
 
@@ -274,7 +274,7 @@ export function ProactiveBoundsPanel({
                         <button
                           type="button"
                           onClick={() => alternarSeccion(sec.clave)}
-                          className="flex w-full items-center justify-between gap-2 bg-[var(--bg-surface)] px-2.5 py-2 text-left text-[11px] font-semibold text-[var(--text-primary)] hover:text-[#fb923c]"
+                          className="flex w-full items-center justify-between gap-2 bg-[var(--bg-surface)] px-2.5 py-2 text-left text-[11px] font-semibold text-[var(--text-primary)] hover:text-[var(--mandarino-ink)]"
                         >
                           <span className="flex items-center gap-1.5 truncate">
                             {colapsada ? (
@@ -284,7 +284,7 @@ export function ProactiveBoundsPanel({
                             )}
                             <span className="truncate">{sec.titulo}</span>
                           </span>
-                          <span className="rounded-full bg-[var(--mandarino-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[#fb923c]">
+                          <span className="rounded-full bg-[var(--mandarino-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--mandarino-ink)]">
                             {sec.items.length}
                           </span>
                         </button>
@@ -337,9 +337,9 @@ export function ProactiveBoundsPanel({
                     "salviabiot_mandarino_sft.jsonl"
                   ).then(() => toast.success("Dataset SFT .jsonl exportado."))
                 }
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[#f5b041]/60"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_60%,transparent)]"
               >
-                <Download className="h-3 w-3 text-[#f5b041]" aria-hidden="true" />
+                <Download className="h-3 w-3 text-[var(--mandarino-highlight)]" aria-hidden="true" />
                 Dataset .jsonl
               </button>
             </div>
@@ -390,8 +390,8 @@ export function ProactiveBoundsPanel({
                             <span
                               className={`tabular-nums rounded px-1.5 py-0.5 font-mono font-semibold ${
                                 valorPropuesto !== undefined
-                                  ? "bg-[#f5b041]/20 text-[#f5b041]"
-                                  : "bg-[var(--bg-surface)] text-[#2ecc71]"
+                                  ? "bg-[color-mix(in_srgb,var(--mandarino-highlight)_20%,transparent)] text-[var(--mandarino-highlight)]"
+                                  : "bg-[var(--bg-surface)] text-[var(--domain-salvia)]"
                               }`}
                               title={recorteInfo ? recorteInfo.motivo : "Valor objetivo"}
                             >
@@ -403,7 +403,7 @@ export function ProactiveBoundsPanel({
                           <div className="relative mt-1.5 h-1.5 w-full rounded-full bg-[var(--bg-subtle)]">
                             <div
                               className={`h-full rounded-full transition-all ${
-                                cercaDelBorde ? "bg-[#f5b041]" : "bg-[#2ecc71]"
+                                cercaDelBorde ? "bg-[var(--mandarino-highlight)]" : "bg-[var(--domain-salvia)]"
                               }`}
                               style={{ width: `${pctActual}%` }}
                             />

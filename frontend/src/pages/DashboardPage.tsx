@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -395,7 +395,7 @@ export function DashboardPage() {
             type="button"
             onClick={() => void handleNarrar24h()}
             disabled={narrando || estacionActivaId === null}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-50"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {narrando ? "Analizando pulso…" : "Narrar 24h con IA"}
@@ -517,18 +517,32 @@ export function DashboardPage() {
         </section>
       )}
 
-      {/* 4 KPI Cards Minimalistas */}
+      {/* 4 KPI Cards con identidad de dominio y micro-elevación */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="surface-card p-5">
+        <div className="surface-card-interactive relative overflow-hidden p-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{ backgroundColor: "var(--domain-salvia)" }}
+          />
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
             <span>Estaciones Monitoreadas</span>
-            <Radio className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                color: "var(--domain-salvia)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--domain-salvia) 13%, transparent)",
+              }}
+            >
+              <Radio className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
           <div className="tabular-nums mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             {resumenRadar?.total_estaciones ?? 0}
           </div>
           <div className="mt-2 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <span className="text-[var(--status-optimal)]">
+            <span className="font-medium text-[var(--status-optimal)]">
               {resumenRadar?.optimas ?? 0} óptimas
             </span>
             <span>·</span>
@@ -536,36 +550,67 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="surface-card p-5">
+        <div className="surface-card-interactive relative overflow-hidden p-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{
+              backgroundColor:
+                (resumenRadar?.criticas ?? 0) > 0
+                  ? "var(--status-critical)"
+                  : "var(--domain-mandarin)",
+            }}
+          />
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
             <span>Nodos en Alerta</span>
-            <AlertTriangle
-              className={`h-4 w-4 ${
-                (resumenRadar?.criticas ?? 0) > 0
-                  ? "text-[var(--status-critical)]"
-                  : "text-[var(--status-warning)]"
-              }`}
-              aria-hidden="true"
-            />
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                color:
+                  (resumenRadar?.criticas ?? 0) > 0
+                    ? "var(--status-critical)"
+                    : "var(--domain-mandarin)",
+                backgroundColor:
+                  (resumenRadar?.criticas ?? 0) > 0
+                    ? "var(--status-critical-soft)"
+                    : "var(--mandarino-soft)",
+              }}
+            >
+              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
           <div className="tabular-nums mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             {(resumenRadar?.criticas ?? 0) + (resumenRadar?.atenciones ?? 0)}
           </div>
           <div className="mt-2 flex items-center gap-2 text-xs">
-            <span className="text-[var(--status-critical)]">
+            <span className="font-medium text-[var(--status-critical)]">
               {resumenRadar?.criticas ?? 0} críticas
             </span>
             <span className="text-[var(--text-muted)]">·</span>
-            <span className="text-[var(--status-warning)]">
+            <span className="font-medium text-[var(--status-warning)]">
               {resumenRadar?.atenciones ?? 0} atención
             </span>
           </div>
         </div>
 
-        <div className="surface-card p-5">
+        <div className="surface-card-interactive relative overflow-hidden p-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{ backgroundColor: "var(--domain-terrabit)" }}
+          />
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
             <span>Parcelas Productivas</span>
-            <MapPin className="h-4 w-4 text-[var(--status-info)]" aria-hidden="true" />
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                color: "var(--domain-terrabit)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--domain-terrabit) 14%, transparent)",
+              }}
+            >
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
           <div className="tabular-nums mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             {resumenRadar?.parcelas_activas ?? 0}
@@ -574,7 +619,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setVistaActiva("parcelas")}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
             >
               Gestionar inventario
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -582,10 +627,24 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="surface-card flex flex-col justify-between p-5">
+        <div className="surface-card-interactive relative flex flex-col justify-between overflow-hidden p-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{ backgroundColor: "var(--domain-inti)" }}
+          />
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
             <span>Completitud Media 24h</span>
-            <Activity className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg"
+              style={{
+                color: "var(--domain-inti)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--domain-inti) 14%, transparent)",
+              }}
+            >
+              <Activity className="h-4 w-4" aria-hidden="true" />
+            </span>
           </div>
           <div className="mt-1 flex items-end justify-between gap-3">
             <div className="tabular-nums text-3xl font-bold tracking-tight text-[var(--text-primary)]">

@@ -1,7 +1,8 @@
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
@@ -9,130 +10,198 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, monospace;
 }
 
 /* ==========================================================================
-   SalviaBIoT — Bio-Tech Orgánico Dual Theme Tokens
-   Light: Field Daylight | Dark: Obsidian Canopy
+   SalviaBIoT — Sistema Visual Oficial (Design Tokens v2)
+   Modo Claro: Editorial Clean (#FFFFFF / #0F172A)
+   Modo Oscuro: Obsidian Bio-Tech (#0B1117 / #111922)
    ========================================================================== */
 :root {
   color-scheme: light dark;
 
-  --bg-canvas: #f5f7f4;
+  --bg-canvas: #edf1f5;
   --bg-surface: #ffffff;
-  --bg-elevated: #eef2ed;
-  --bg-subtle: #e3e9e1;
+  --bg-elevated: #e6ecf2;
+  --bg-subtle: #dce4ec;
 
-  --text-primary: #0f1713;
-  --text-secondary: #4b5b52;
-  --text-muted: #7c8d82;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
 
   --accent-primary: #059669;
   --accent-primary-hover: #047857;
-  --accent-primary-soft: rgba(5, 150, 105, 0.11);
+  --accent-primary-soft: rgba(5, 150, 105, 0.13);
   --accent-contrast: #ffffff;
 
-  --status-optimal: #059669;
-  --status-optimal-soft: rgba(5, 150, 105, 0.12);
-  --status-warning: #d97706;
-  --status-warning-soft: rgba(217, 119, 6, 0.13);
-  --status-critical: #dc2626;
-  --status-critical-soft: rgba(220, 38, 38, 0.12);
-  --status-info: #0284c7;
-  --status-info-soft: rgba(2, 132, 199, 0.12);
+  /* Acentos Oficiales por Dominio — Modo Claro (brand-tokens.json v1.2.0) */
+  --domain-salvia: #059669;
+  --domain-salvia-stem: #047857;
+  --domain-apu: #059669;
+  --domain-inti: #c27d00;
+  --domain-terrabit: #6e3f1d;
+  --domain-terrabit-accent: #542e14;
+  --domain-yaku: #0369a1;
+  --domain-yaku-bright: #38bdf8;
+  --domain-wayra: #475569;
+  --domain-wayra-bright: #94a3b8;
+  --domain-wayra-ink: #1e293b;
+  --domain-mandarin: #f97316;
+  --domain-mandarin-text: #c2410c;
+  --mandarino-ink: #c2410c;
+  --mandarino-highlight: #c27d00;
+  --telemetry-live-led: #059669;
 
-  --border-subtle: rgba(15, 23, 19, 0.09);
-  --border-strong: rgba(15, 23, 19, 0.16);
+  /* Acentos adaptativos de navegación (alto contraste en Claro y Oscuro) */
+  --nav-yaku: #0369a1;
+  --nav-wayra: #475569;
+  --nav-config: #334155;
+
+  --status-optimal: #059669;
+  --status-optimal-soft: rgba(5, 150, 105, 0.14);
+  --status-warning: #b45309;
+  --status-warning-soft: rgba(217, 119, 6, 0.15);
+  --status-critical: #dc2626;
+  --status-critical-soft: rgba(220, 38, 38, 0.13);
+  --status-info: #0369a1;
+  --status-info-soft: rgba(3, 105, 161, 0.13);
+
+  --border-subtle: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.28);
   --border-focus: #059669;
 
-  --shadow-card: 0 1px 2px rgba(15, 23, 19, 0.04),
-    0 6px 18px rgba(15, 23, 19, 0.03);
-  --shadow-popover: 0 12px 32px rgba(15, 23, 19, 0.14);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08),
+    0 8px 20px rgba(15, 23, 42, 0.06);
+  --shadow-popover: 0 14px 36px rgba(15, 23, 42, 0.18);
 
-  --scrollbar-track: #e8ede6;
-  --scrollbar-thumb: #95a59b;
+  --scrollbar-track: #dce4ec;
+  --scrollbar-thumb: #64748b;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   accent-color: var(--accent-primary);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-canvas: #0a0e0c;
-    --bg-surface: #111814;
-    --bg-elevated: #17211c;
-    --bg-subtle: #1d2923;
+    --bg-canvas: #0b1117;
+    --bg-surface: #111922;
+    --bg-elevated: #16202b;
+    --bg-subtle: #1e2a38;
 
-    --text-primary: #f1f5f2;
-    --text-secondary: #98a69e;
-    --text-muted: #5f6e65;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
-    --accent-primary: #34d399;
-    --accent-primary-hover: #6ee7b7;
-    --accent-primary-soft: rgba(52, 211, 153, 0.12);
-    --accent-contrast: #062116;
+    --accent-primary: #10b981;
+    --accent-primary-hover: #34d399;
+    --accent-primary-soft: rgba(16, 185, 129, 0.14);
+    --accent-contrast: #041f15;
 
-    --status-optimal: #34d399;
-    --status-optimal-soft: rgba(52, 211, 153, 0.14);
-    --status-warning: #fbbf24;
-    --status-warning-soft: rgba(251, 191, 36, 0.14);
+    /* Acentos Oficiales por Dominio — Modo Oscuro (brand-tokens.json v1.2.0) */
+    --domain-salvia: #10b981;
+    --domain-salvia-stem: #059669;
+    --domain-apu: #10b981;
+    --domain-inti: #facc15;
+    --domain-terrabit: #ad703b;
+    --domain-terrabit-accent: #8e582b;
+    --domain-yaku: #0284c7;
+    --domain-yaku-bright: #38bdf8;
+    --domain-yaku-highlight: #7dd3fc;
+    --domain-wayra: #94a3b8;
+    --domain-wayra-bright: #cbd5e1;
+    --domain-wayra-accent: #64748b;
+    --domain-mandarin: #f97316;
+    --domain-mandarin-glow: #ff8c32;
+    --mandarino-ink: #ff8c32;
+    --mandarino-highlight: #facc15;
+    --telemetry-live-led: #00ff88;
+    --nav-yaku: #38bdf8;
+    --nav-wayra: #cbd5e1;
+    --nav-config: #94a3b8;
+
+    --status-optimal: #10b981;
+    --status-optimal-soft: rgba(16, 185, 129, 0.14);
+    --status-warning: #facc15;
+    --status-warning-soft: rgba(250, 204, 21, 0.14);
     --status-critical: #f87171;
     --status-critical-soft: rgba(248, 113, 113, 0.14);
     --status-info: #38bdf8;
     --status-info-soft: rgba(56, 189, 248, 0.14);
 
     --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.15);
-    --border-focus: #34d399;
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-focus: #10b981;
 
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
-      0 8px 24px rgba(0, 0, 0, 0.22);
-    --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+      0 8px 24px rgba(0, 0, 0, 0.28);
+    --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.6);
 
-    --scrollbar-track: #111814;
-    --scrollbar-thumb: #314239;
+    --scrollbar-track: #111922;
+    --scrollbar-thumb: #2b3a4a;
   }
 }
 
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg-canvas: #0a0e0c;
-  --bg-surface: #111814;
-  --bg-elevated: #17211c;
-  --bg-subtle: #1d2923;
+  --bg-canvas: #0b1117;
+  --bg-surface: #111922;
+  --bg-elevated: #16202b;
+  --bg-subtle: #1e2a38;
 
-  --text-primary: #f1f5f2;
-  --text-secondary: #98a69e;
-  --text-muted: #5f6e65;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 
-  --accent-primary: #34d399;
-  --accent-primary-hover: #6ee7b7;
-  --accent-primary-soft: rgba(52, 211, 153, 0.12);
-  --accent-contrast: #062116;
+  --accent-primary: #10b981;
+  --accent-primary-hover: #34d399;
+  --accent-primary-soft: rgba(16, 185, 129, 0.14);
+  --accent-contrast: #041f15;
 
-  --status-optimal: #34d399;
-  --status-optimal-soft: rgba(52, 211, 153, 0.14);
-  --status-warning: #fbbf24;
-  --status-warning-soft: rgba(251, 191, 36, 0.14);
+  /* Acentos Oficiales por Dominio — Modo Oscuro (brand-tokens.json v1.2.0) */
+  --domain-salvia: #10b981;
+  --domain-salvia-stem: #059669;
+  --domain-apu: #10b981;
+  --domain-inti: #facc15;
+  --domain-terrabit: #ad703b;
+  --domain-terrabit-accent: #8e582b;
+  --domain-yaku: #0284c7;
+  --domain-yaku-bright: #38bdf8;
+  --domain-yaku-highlight: #7dd3fc;
+  --domain-wayra: #94a3b8;
+  --domain-wayra-bright: #cbd5e1;
+  --domain-wayra-accent: #64748b;
+  --domain-mandarin: #f97316;
+  --domain-mandarin-glow: #ff8c32;
+  --mandarino-ink: #ff8c32;
+  --mandarino-highlight: #facc15;
+  --telemetry-live-led: #00ff88;
+  --nav-yaku: #38bdf8;
+  --nav-wayra: #cbd5e1;
+  --nav-config: #94a3b8;
+
+  --status-optimal: #10b981;
+  --status-optimal-soft: rgba(16, 185, 129, 0.14);
+  --status-warning: #facc15;
+  --status-warning-soft: rgba(250, 204, 21, 0.14);
   --status-critical: #f87171;
   --status-critical-soft: rgba(248, 113, 113, 0.14);
   --status-info: #38bdf8;
   --status-info-soft: rgba(56, 189, 248, 0.14);
 
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --border-focus: #34d399;
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: #10b981;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
-    0 8px 24px rgba(0, 0, 0, 0.22);
-  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.6);
 
-  --scrollbar-track: #111814;
-  --scrollbar-thumb: #314239;
+  --scrollbar-track: #111922;
+  --scrollbar-thumb: #2b3a4a;
 }
 
 :root[data-theme="light"],
@@ -215,7 +284,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(6, 10, 8, 0.65);
+  background: rgba(11, 17, 23, 0.72);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -251,10 +320,71 @@ dialog::backdrop {
   box-shadow: var(--shadow-card);
 }
 
+.surface-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-popover);
+}
+
 .surface-elevated {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
+}
+
+.btn-brand-primary {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24);
+  transition: transform 150ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-brand-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32);
+}
+
+.btn-brand-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+@keyframes page-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 {
+  animation: page-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+.stagger-2 {
+  animation: page-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+.stagger-3 {
+  animation: page-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.stagger-4 {
+  animation: page-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
 }
 
 @keyframes pulse-skeleton {
@@ -274,36 +404,25 @@ dialog::backdrop {
 }
 
 /* ==========================================================================
-   Mandarino IA Studio — Paleta Naranja Futurista y Micro-animaciones
+   Mandarín · Copiloto de Campo — Anillos UI Limpios (Sin balanceo del cuerpo)
    ========================================================================== */
 :root {
   --mandarino-primary: #f97316;
   --mandarino-bright: #fb923c;
   --mandarino-soft: rgba(249, 115, 22, 0.13);
   --mandarino-border: rgba(249, 115, 22, 0.32);
-  --mandarino-glow: 0 0 28px rgba(249, 115, 22, 0.28);
+  --mandarino-glow: 0 0 28px rgba(249, 115, 22, 0.24);
 }
 
-@keyframes mandarino-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 18px rgba(249, 115, 22, 0.28),
-      inset 0 0 12px rgba(255, 255, 255, 0.22);
-  }
-  50% {
-    transform: scale(1.045);
-    box-shadow: 0 0 34px rgba(251, 146, 60, 0.5),
-      inset 0 0 16px rgba(255, 255, 255, 0.34);
-  }
-}
-
-@keyframes mandarino-orbit {
-  from {
-    transform: rotate(0deg);
-  }
+@keyframes mandarin-spin-slow {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes mandarin-spin-rev {
+  to {
+    transform: rotate(-360deg);
   }
 }
 
@@ -331,18 +450,20 @@ dialog::backdrop {
   }
 }
 
-.mandarino-orb {
-  background: radial-gradient(
-    circle at 32% 28%,
-    #fdba74 0%,
-    #f97316 55%,
-    #c2410c 100%
-  );
-  animation: mandarino-breathe 3.8s ease-in-out infinite;
+.mandarin-ring-outer {
+  animation: mandarin-spin-slow 28s linear infinite;
 }
 
-.mandarino-ring {
-  animation: mandarino-orbit 14s linear infinite;
+.mandarin-ring-inner {
+  animation: mandarin-spin-rev 18s linear infinite;
+}
+
+.mandarin-ring-outer-thinking {
+  animation: mandarin-spin-slow 8s linear infinite;
+}
+
+.mandarin-ring-inner-thinking {
+  animation: mandarin-spin-rev 5s linear infinite;
 }
 
 .mandarino-dot {
@@ -361,27 +482,13 @@ dialog::backdrop {
   animation: mandarino-msg-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes mandarino-sway {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-4px) rotate(1.5deg);
-  }
-}
-
-.mandarino-sway {
-  animation: mandarino-sway 4.4s ease-in-out infinite;
-  filter: drop-shadow(0 6px 14px rgba(249, 115, 22, 0.25));
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .mandarino-orb,
-  .mandarino-ring,
+  .mandarin-ring-outer,
+  .mandarin-ring-inner,
+  .mandarin-ring-outer-thinking,
+  .mandarin-ring-inner-thinking,
   .mandarino-dot,
-  .mandarino-bubble-in,
-  .mandarino-sway {
+  .mandarino-bubble-in {
     animation: none !important;
   }
 }

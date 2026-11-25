@@ -19,29 +19,29 @@ export interface TemaECharts {
 export function obtenerPaletaECharts(tema: "light" | "dark"): TemaECharts {
   if (tema === "dark") {
     return {
-      textPrimary: "#F1F5F2",
-      textSecondary: "#98A69E",
-      textMuted: "#5F6E65",
-      borderSubtle: "rgba(255,255,255,0.09)",
-      surface: "#17211C",
-      accent: "#34D399",
-      optimal: "#34D399",
-      warning: "#FBBF24",
+      textPrimary: "#F8FAFC",
+      textSecondary: "#94A3B8",
+      textMuted: "#64748B",
+      borderSubtle: "rgba(255,255,255,0.08)",
+      surface: "#111922",
+      accent: "#10B981",
+      optimal: "#10B981",
+      warning: "#FACC15",
       critical: "#F87171",
       info: "#38BDF8",
     };
   }
   return {
-    textPrimary: "#0F1713",
-    textSecondary: "#4B5B52",
-    textMuted: "#7C8D82",
-    borderSubtle: "rgba(15,23,19,0.09)",
+    textPrimary: "#0F172A",
+    textSecondary: "#334155",
+    textMuted: "#475569",
+    borderSubtle: "rgba(15,23,42,0.16)",
     surface: "#FFFFFF",
     accent: "#059669",
     optimal: "#059669",
-    warning: "#D97706",
+    warning: "#B45309",
     critical: "#DC2626",
-    info: "#0284C7",
+    info: "#0369A1",
   };
 }
 

@@ -1,8 +1,9 @@
-# Checkpoint de Estado Actual — SalviaBIoT v6.0.1 (Transición Ecosistema SalviaBIoT)
+# Checkpoint de Estado Actual — SalviaBIoT Platform (`v6.1.0-frontend`)
 
-**Fecha de Checkpoint:** 2026-11-18  
-**Rama Activa / Remoto:** `develop` / `main` (`https://github.com/SalviaBIoT/AquaTerra_Matrix.git`)  
+**Fecha de Checkpoint:** 2026-11-24  
+**Rama Activa / Remoto:** `develop` / `main` (`https://github.com/SalviaBIoT/AquaTerra_Matrix.git` → pendiente renombrar a `SalviaBIoT_Platform`)  
 **Autor:** Daniel Felipe Duque Lizarralde  
+**Checkpoint Maestro de Empresa:** `1. SalviaBIoT\05_CENTRO_REPORTES_Y_TRAZABILIDAD\00_CHECKPOINT_Y_HORIZONTE_SALVIABIOT.md`
 
 ---
 
@@ -20,8 +21,8 @@
 | **Casos de Uso** | `aquaterra/application/` | Pulso multi-estación, recomendador/ejecutor de riego auditado, descubrimiento de nodos, exportación `.xlsx` multi-hoja, sincronía híbrida (`Ubidots` + `Open-Meteo` + serial `nRF24L01+`) y Copiloto con contexto climático y parcelario. |
 | **Persistencia & Seguridad** | `aquaterra/infrastructure/` | SQLite3 en modo `WAL` (cero bloqueo concurrente API/worker), hashing `PBKDF2-HMAC-SHA256` (600,000 iteraciones + sal), bitácora de auditoría, cookies `HttpOnly` y aislamiento RBAC (`admin`, `operador`, `lector`). |
 | **API REST & Desktop** | `aquaterra/api/` · `aquaterra/desktop.py` | API FastAPI versionada con SPA React compilado (`frontend/dist`), lanzamiento nativo PyWebView o servidor web (`--web`), precalentamiento Ollama no bloqueante y accesos directos de escritorio. |
-| **Frontend React 19** | `frontend/src/` | 7 vistas activas (*Radar General*, *Telemetría Multipanel ECharts*, *Parcelas*, *Control de Riego*, *Mandarino IA Studio*, *Hardware IoT* y *Configuración*), tema dual claro/oscuro, búsqueda `Ctrl+K` y selector normalizado de variables en series temporales. |
-| **Mandarino IA Studio** | `frontend/src/components/copilot/` · `aquaterra/infrastructure/ia/` | Arquitectura de 3 columnas modular (`StationSidebar`, `ChatMessageList`, `ChatBubble`, `TypingIndicator`, `ProactiveBoundsPanel`), hilos aislados por estación persistentes en `sessionStorage`, Markdown + tablas GFM, enlace climático en tiempo real **Open-Meteo** (`°C` y `% lluvia` en cabecera y prompt), cascada híbrida (`gemini-3.5-flash-lite` $\to$ Ollama `qwen2.5:3b` $\to$ motor determinista) y presets rápidos en Configuración. |
+| **Frontend React 19** | `frontend/src/` | 7 vistas activas (*Radar General*, *Telemetría Multipanel ECharts*, *Parcelas*, *Control de Riego*, *Mandarino IA Studio*, *Hardware IoT* y *Configuración*), migrado 100% a `brand-tokens.json` v1.2 (`Obsidiana Bio-Tech` / `Editorial Clean`), tipografía offline `Outfit` + `JetBrains Mono`, 28 activos en `public/brand/`, `SaviaAvatar.tsx` listo, búsqueda `Ctrl+K` y selector normalizado de variables. |
+| **Mandarino IA Studio** | `frontend/src/components/copilot/` · `aquaterra/infrastructure/ia/` | Arquitectura de 3 columnas modular (`StationSidebar`, `ChatMessageList`, `ChatBubble`, `TypingIndicator`, `ProactiveBoundsPanel`), avatar SVG orgánico sin disco oscuro (`MandarinoAvatar.tsx`), hilos aislados por estación persistentes en `sessionStorage`, Markdown + tablas GFM, enlace climático en tiempo real **Open-Meteo** (`°C` y `% lluvia` en cabecera y prompt), cascada híbrida (`gemini-3.5-flash-lite` $\to$ Ollama `qwen2.5:3b` $\to$ motor determinista) y presets rápidos en Configuración. |
 
 ---
 
@@ -33,7 +34,7 @@
 | **Suite Backend / API** | `pytest -m "not gui" -ra` | **`95 passed, 4 deselected, 2 warnings in 28.55s`** |
 | **TypeScript Frontend** | `npx.cmd tsc --noEmit` | `0 errors` |
 | **Linter Frontend** | `npm.cmd run lint` (`oxlint`) | `0 errors` (`19 warnings` preexistentes) |
-| **Build Producción SPA** | `npm.cmd run build` (`vite`) | `✓ built in 4.47s` |
+| **Build Producción SPA (2026-11-24)** | `npm.cmd run build` (`tsc -b && vite build`) | `✓ built` (0 errores, 0 colores heredados residuales — ver `docs/REPORTE_MAESTRO_TRANSICION_MARCA_FRONTEND.md`) |
 | **E2E Navegador Real** | Chrome Headless CDP (`Open-Meteo` + `gemini-3.5-flash-lite` en vivo) | `SPRINT13_HEADER_WEATHER` activo, `claimsNoWeather: false`, `mentionsTempOrRain: true`, `hasGenericBoilerplate: false`, `EXCEPTIONS: 0` |
 | **Seguridad Git Pública** | Escaneo de secretos e historial Git + `.gitignore` | Cero credenciales en historial ni staged; `data/runtime/` y `.env` ignorados; `.env.example` creado; `frontend/src/lib/` correctamente versionado. |
 
@@ -42,7 +43,7 @@
 ## 4. Arranque Rápido al Retomar el Desarrollo (Etapa 2)
 
 ```powershell
-cd C:\Users\danie\Developer\AquaTerra_Matrix
+cd C:\Users\danie\Developer\SalviaBIoT_Platform
 .\.venv\Scripts\Activate.ps1
 ruff check .
 pytest -m "not gui" -ra

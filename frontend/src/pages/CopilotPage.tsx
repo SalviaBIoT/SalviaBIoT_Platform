@@ -1,4 +1,4 @@
-import {
+﻿import {
   useCallback,
   useEffect,
   useMemo,
@@ -766,11 +766,11 @@ export function CopilotPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
-                Mandarino IA Studio
+                Mandarín · Copiloto de Campo
               </h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[#fb923c]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--mandarino-ink)]">
                 <span
-                  className="h-1.5 w-1.5 rounded-full bg-[#2ecc71]"
+                  className="h-1.5 w-1.5 rounded-full bg-[var(--domain-salvia)]"
                   aria-hidden="true"
                 />
                 {motorActivoNombre}
@@ -813,8 +813,8 @@ export function CopilotPage() {
             aria-label="Ir al apartado principal de Mandarino"
             className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all ${
               mostrarInicio
-                ? "border-[#f97316] bg-[var(--mandarino-soft)] text-[#fb923c]"
-                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[#f5b041]/60 hover:text-[#f5b041]"
+                ? "border-[#f97316] bg-[var(--mandarino-soft)] text-[var(--mandarino-ink)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_60%,transparent)] hover:text-[var(--mandarino-highlight)]"
             }`}
           >
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
@@ -850,7 +850,7 @@ export function CopilotPage() {
                   [claveActiva]: [],
                 }));
               }}
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:border-[#f5b041]/60 hover:text-[#f5b041]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_60%,transparent)] hover:text-[var(--mandarino-highlight)]"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
               Limpiar hilo
@@ -907,7 +907,7 @@ export function CopilotPage() {
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                       mostrarInicio
                         ? "bg-[#f97316] text-white"
-                        : "text-[var(--text-secondary)] hover:text-[#f5b041]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--mandarino-highlight)]"
                     }`}
                   >
                     <Compass className="h-3 w-3" aria-hidden="true" />
@@ -919,7 +919,7 @@ export function CopilotPage() {
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                       !mostrarInicio
                         ? "bg-[#f97316] text-white"
-                        : "text-[var(--text-secondary)] hover:text-[#f5b041]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--mandarino-highlight)]"
                     }`}
                   >
                     <MessageSquare className="h-3 w-3" aria-hidden="true" />
@@ -932,7 +932,7 @@ export function CopilotPage() {
                 <button
                   type="button"
                   onClick={handleRetomarHistorialCanal}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#f5b041]/45 bg-[#f5b041]/10 px-2.5 py-1 text-[11px] font-medium text-[#f5b041] hover:bg-[#f5b041]/20"
+                  className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--mandarino-highlight)_45%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] px-2.5 py-1 text-[11px] font-medium text-[var(--mandarino-highlight)] hover:bg-[color-mix(in_srgb,var(--mandarino-highlight)_20%,transparent)]"
                 >
                   <History className="h-3 w-3" aria-hidden="true" />
                   Cargar historial ({estado?.historial.length})
@@ -944,19 +944,19 @@ export function CopilotPage() {
           {mostrarInicio ? (
             <div className="relative z-10 flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-6">
               <div className="mx-auto flex max-w-2xl flex-col items-center py-2 text-center sm:py-3">
-                <MandarinoAvatar size="xl" flotar />
+                <MandarinoAvatar size="xl" pensando={consultandoActual} />
 
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#fb923c]">
+                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F97316]">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                   {estacionFocalObj
-                    ? `Canal Especializado · ${estacionFocalObj.codigo}`
-                    : "Bienvenida al Centro Conversacional"}
+                    ? `Copiloto de Campo · ${estacionFocalObj.codigo}`
+                    : "Mandarín · Copiloto de Campo"}
                 </span>
 
-                <h2 className="mt-3 bg-gradient-to-r from-[var(--text-primary)] via-[#f5b041] to-[#f97316] bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+                <h2 className="mt-3 bg-gradient-to-r from-[var(--text-primary)] via-[var(--mandarino-ink)] to-[#F97316] bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
                   {estacionFocalObj
                     ? `Listo en ${estacionFocalObj.nombre}, ${primerNombre}.`
-                    : `¡Hola, ${primerNombre}! Soy Mandarino.`}
+                    : `¡Hola, ${primerNombre}! Soy Mandarín.`}
                 </h2>
 
                 <p className="mt-2 max-w-xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
@@ -986,16 +986,16 @@ export function CopilotPage() {
                       onClick={() => void enviarConsulta(t.prompt, canalActivo)}
                       className={`group rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 disabled:opacity-50 ${
                         t.tipo === "reporte"
-                          ? "border-[#2ecc71]/40 bg-[#2ecc71]/10 hover:border-[#2ecc71]"
-                          : "border-[#f5b041]/40 bg-[#f5b041]/10 hover:border-[#f97316]"
+                          ? "border-[color-mix(in_srgb,var(--domain-salvia)_40%,transparent)] bg-[color-mix(in_srgb,var(--domain-salvia)_10%,transparent)] hover:border-[var(--domain-salvia)]"
+                          : "border-[color-mix(in_srgb,var(--mandarino-highlight)_40%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] hover:border-[#f97316]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
                             t.tipo === "reporte"
-                              ? "bg-[#2ecc71]/20 text-[#2ecc71]"
-                              : "bg-[#f5b041]/20 text-[#f5b041]"
+                              ? "bg-[color-mix(in_srgb,var(--domain-salvia)_20%,transparent)] text-[var(--domain-salvia)]"
+                              : "bg-[color-mix(in_srgb,var(--mandarino-highlight)_20%,transparent)] text-[var(--mandarino-highlight)]"
                           }`}
                         >
                           {t.tipo === "reporte" ? (
@@ -1022,7 +1022,7 @@ export function CopilotPage() {
                 {/* Guía Didáctica Interactiva */}
                 <div className="mt-4 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-left">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f5b041]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--mandarino-highlight)]">
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       Guía Didáctica Interactiva
                     </span>
@@ -1035,7 +1035,7 @@ export function CopilotPage() {
                           className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition-colors ${
                             idx === guiaDidacticaIdx
                               ? "bg-[#f97316] text-white"
-                              : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[#f5b041]"
+                              : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--mandarino-highlight)]"
                           }`}
                         >
                           {paso.titulo}
@@ -1049,11 +1049,11 @@ export function CopilotPage() {
                   </p>
                   <div className="mt-2 grid grid-cols-1 gap-1.5 text-[11px] text-[var(--text-secondary)] sm:grid-cols-2">
                     <div className="rounded-xl bg-[var(--bg-surface)] px-2.5 py-1.5">
-                      <strong className="text-[#2ecc71]">Cuándo usarlo:</strong>{" "}
+                      <strong className="text-[var(--domain-salvia)]">Cuándo usarlo:</strong>{" "}
                       {pasoDidacticoActivo.ejemplo}
                     </div>
                     <div className="rounded-xl bg-[var(--bg-surface)] px-2.5 py-1.5">
-                      <strong className="text-[#f5b041]">Tip rápido:</strong>{" "}
+                      <strong className="text-[var(--mandarino-highlight)]">Tip rápido:</strong>{" "}
                       {pasoDidacticoActivo.consejo}
                     </div>
                   </div>
@@ -1071,7 +1071,7 @@ export function CopilotPage() {
                               : canalActivo
                           )
                         }
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-2.5 py-1 text-[11px] font-medium text-[#fb923c] hover:brightness-110 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--mandarino-border)] bg-[var(--mandarino-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--mandarino-ink)] hover:brightness-110 disabled:opacity-50"
                       >
                         <Sparkles className="h-3 w-3" aria-hidden="true" />
                         Probar: {pr.etiqueta}
@@ -1120,7 +1120,7 @@ export function CopilotPage() {
                 <button
                   type="button"
                   onClick={() => setVistaCentro("inicio")}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[#f5b041]/60 hover:text-[#f5b041]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_60%,transparent)] hover:text-[var(--mandarino-highlight)]"
                 >
                   <Home className="h-3 w-3" aria-hidden="true" />
                   Ir al Inicio de Mandarino
@@ -1134,7 +1134,7 @@ export function CopilotPage() {
                       canalActivo
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded-full border border-[#f5b041]/40 bg-[#f5b041]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#f5b041] hover:bg-[#f5b041]/20 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--mandarino-highlight)_40%,transparent)] bg-[color-mix(in_srgb,var(--mandarino-highlight)_10%,transparent)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--mandarino-highlight)] hover:bg-[color-mix(in_srgb,var(--mandarino-highlight)_20%,transparent)] disabled:opacity-50"
                 >
                   ¿Qué sugerencias me das?
                 </button>

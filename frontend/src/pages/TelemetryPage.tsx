@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   Download,
@@ -193,15 +193,30 @@ interface ResumenCanal {
   maximo: number | null;
 }
 
-const PALETA_SERIES = [
-  "#34D399",
-  "#38BDF8",
-  "#FBBF24",
-  "#F472B6",
-  "#A78BFA",
-  "#FB923C",
-  "#2DD4BF",
+// Paleta oficial SalviaBIoT v1.2.0 calibrada para Modo Oscuro y Modo Claro
+const PALETA_SERIES_DARK = [
+  "#10B981", // Salvia / Apu
+  "#38BDF8", // Yaku
+  "#AD703B", // TerraBit
+  "#FACC15", // Solar INTI
+  "#F97316", // Mandarín
+  "#CBD5E1", // Wayra
+  "#7DD3FC", // Yaku Highlight
 ];
+
+const PALETA_SERIES_LIGHT = [
+  "#059669", // Salvia / Apu
+  "#0369A1", // Yaku
+  "#6E3F1D", // TerraBit
+  "#C27D00", // Solar INTI
+  "#C2410C", // Mandarín
+  "#475569", // Wayra
+  "#0284C7", // Yaku Accent
+];
+
+function obtenerPaletaSeries(tema: "light" | "dark"): string[] {
+  return tema === "dark" ? PALETA_SERIES_DARK : PALETA_SERIES_LIGHT;
+}
 
 export function TelemetryPage() {
   const {
@@ -402,7 +417,7 @@ export function TelemetryPage() {
       const tieneDobleEje = secundarias.size > 0;
 
       return {
-        color: PALETA_SERIES,
+        color: obtenerPaletaSeries(temaEfectivo),
         tooltip: {
           trigger: "axis",
           axisPointer: { type: "cross" },
@@ -486,7 +501,8 @@ export function TelemetryPage() {
   const construirOpcionIndividual = useCallback(
     (canal: ResumenCanal, colorIndex: number): EChartsCoreOption => {
       const pal = obtenerPaletaECharts(temaEfectivo);
-      const color = PALETA_SERIES[colorIndex % PALETA_SERIES.length];
+      const palSeries = obtenerPaletaSeries(temaEfectivo);
+      const color = palSeries[colorIndex % palSeries.length];
       const pts = canal.puntos.map(([ts, val]) => [ts * 1000, val]);
       const etiquetaUnidad = canal.unidad ? ` (${canal.unidad})` : "";
 
@@ -564,7 +580,7 @@ export function TelemetryPage() {
     });
 
     return {
-      color: PALETA_SERIES,
+      color: obtenerPaletaSeries(temaEfectivo),
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "cross" },
@@ -838,7 +854,7 @@ export function TelemetryPage() {
                 onClick={() => setHoras(v.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   horas === v.id
-                    ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
+                    ? "bg-gradient-to-r from-[#059669] to-[#10B981] text-white shadow-xs"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -895,7 +911,8 @@ export function TelemetryPage() {
             </span>
             {clavesVariables.map((v, idx) => {
               const activo = !variablesOcultas.includes(v);
-              const color = PALETA_SERIES[idx % PALETA_SERIES.length];
+              const palSeries = obtenerPaletaSeries(temaEfectivo);
+              const color = palSeries[idx % palSeries.length];
               const unit = seriesData?.unidades?.[v];
               return (
                 <button
@@ -944,7 +961,7 @@ export function TelemetryPage() {
               onClick={() => setModoVista("dominio")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 modoVista === "dominio"
-                  ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
+                  ? "bg-gradient-to-r from-[#059669] to-[#10B981] text-white shadow-xs"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -956,7 +973,7 @@ export function TelemetryPage() {
               onClick={() => setModoVista("individual")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 modoVista === "individual"
-                  ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
+                  ? "bg-gradient-to-r from-[#059669] to-[#10B981] text-white shadow-xs"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -968,7 +985,7 @@ export function TelemetryPage() {
               onClick={() => setModoVista("normalizado")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 modoVista === "normalizado"
-                  ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
+                  ? "bg-gradient-to-r from-[#059669] to-[#10B981] text-white shadow-xs"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -1010,7 +1027,7 @@ export function TelemetryPage() {
           <button
             type="button"
             onClick={() => setVariablesOcultas([])}
-            className="mt-3 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)]"
+            className="mt-3 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold"
           >
             Mostrar todos los canales
           </button>

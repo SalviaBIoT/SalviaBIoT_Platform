@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   Archive,
@@ -271,7 +271,7 @@ export function ParcelsPage() {
               ? "Crear nueva parcela"
               : "Tu rol actual no permite crear parcelas"
           }
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-45"
+          className="inline-flex items-center gap-2 rounded-xl btn-brand-primary px-4 py-2.5 text-xs font-semibold disabled:opacity-45"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Nueva Parcela
@@ -709,7 +709,7 @@ export function ParcelsPage() {
               type="submit"
               form="form-parcela"
               disabled={guardando}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl btn-brand-primary px-4 py-2 text-xs font-semibold disabled:opacity-50"
             >
               {guardando && (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

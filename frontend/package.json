@@ -1,5 +1,5 @@
-{
-  "name": "frontend",
+﻿{
+  "name": "salviabiot-platform-frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/outfit": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "date-fns": "^4.4.0",

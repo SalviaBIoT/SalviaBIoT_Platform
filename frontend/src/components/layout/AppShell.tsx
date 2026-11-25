@@ -3,7 +3,6 @@ import {
   Activity,
   CheckCircle2,
   ChevronLeft,
-  ChevronRight,
   Cpu,
   Droplets,
   LogOut,
@@ -14,7 +13,6 @@ import {
   RefreshCw,
   Search,
   Settings,
-  Sprout,
   Sun,
   Wifi,
   X,
@@ -24,12 +22,12 @@ import { toast } from "sonner";
 import { useApp } from "../../context/AppContext";
 import type { VistaId } from "../../types/aquaterra";
 import { CommandPalette } from "../common/CommandPalette";
-import mandarinoIcon from "../../assets/mandarino-avatar.png";
 
 interface NavItem {
   id: VistaId;
   etiqueta: string;
   grupo: "MONITOREO" | "OPERACIÓN" | "INFRAESTRUCTURA";
+  accentVar: string;
   icono: ReactNode;
 }
 
@@ -38,35 +36,40 @@ const NAV_ITEMS: NavItem[] = [
     id: "radar",
     etiqueta: "Radar General",
     grupo: "MONITOREO",
-    icono: <Radar className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--domain-salvia)",
+    icono: <Radar className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
   {
     id: "telemetria",
     etiqueta: "Telemetría",
     grupo: "MONITOREO",
-    icono: <Activity className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--domain-inti)",
+    icono: <Activity className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
   {
     id: "parcelas",
     etiqueta: "Parcelas",
     grupo: "OPERACIÓN",
-    icono: <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--domain-terrabit)",
+    icono: <MapPin className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
   {
     id: "riego",
     etiqueta: "Control de Riego",
     grupo: "OPERACIÓN",
-    icono: <Droplets className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--nav-yaku)",
+    icono: <Droplets className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
   {
     id: "copiloto",
-    etiqueta: "Mandarino IA",
+    etiqueta: "Mandarín IA",
     grupo: "OPERACIÓN",
+    accentVar: "var(--domain-mandarin)",
     icono: (
       <img
-        src={mandarinoIcon}
+        src="/brand/Mandarin_Personaje_Base_Alfa.png"
         alt=""
-        className="h-4 w-4 shrink-0 object-contain"
+        className="h-[22px] w-[22px] shrink-0 object-contain"
         aria-hidden="true"
       />
     ),
@@ -75,13 +78,15 @@ const NAV_ITEMS: NavItem[] = [
     id: "hardware",
     etiqueta: "Hardware IoT",
     grupo: "INFRAESTRUCTURA",
-    icono: <Cpu className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--nav-wayra)",
+    icono: <Cpu className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
   {
     id: "config",
     etiqueta: "Configuración",
     grupo: "INFRAESTRUCTURA",
-    icono: <Settings className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    accentVar: "var(--nav-config)",
+    icono: <Settings className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />,
   },
 ];
 
@@ -173,10 +178,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const renderSidebarContenido = (modoMovil: boolean) => (
     <div className="flex h-full flex-col justify-between">
       <div>
-        {/* Cabecera Marca */}
+        {/* Cabecera Marca (alineada a 72px con la Topbar) */}
         <div
-          className={`flex h-14 items-center border-b border-[var(--border-subtle)] px-3.5 ${
-            !modoMovil && colapsado ? "justify-center" : "justify-between"
+          className={`relative flex h-[72px] items-center border-b border-[var(--border-subtle)] ${
+            !modoMovil && colapsado ? "justify-center px-2" : "justify-between px-3"
           }`}
         >
           <button
@@ -185,62 +190,74 @@ export function AppShell({ children }: { children: ReactNode }) {
               setVistaActiva("radar");
               setMenuMovil(false);
             }}
-            className="flex items-center gap-2.5 text-left"
+            aria-label="Ir a Radar General SalviaBIoT"
+            className={`group flex min-w-0 flex-1 items-center transition-transform duration-200 active:scale-[0.98] ${
+              !modoMovil && colapsado ? "justify-center" : "justify-center"
+            }`}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
-              <Sprout className="h-4 w-4" aria-hidden="true" />
-            </span>
-            {(modoMovil || !colapsado) && (
-              <div className="min-w-0">
-                <div className="truncate text-sm font-extrabold tracking-tight text-[var(--text-primary)]">
-                  Salvia<span className="text-[var(--accent-primary)]">BIoT</span>
-                </div>
-                <div className="font-mono text-[10px] text-[var(--text-muted)]">
-                  Bio-IoT v{estadoSistema?.version_app ?? "6.0.0"}
-                </div>
+            {modoMovil || !colapsado ? (
+              <div className="flex w-full items-center justify-center overflow-hidden px-1">
+                <img
+                  src={
+                    temaEfectivo === "dark"
+                      ? "/brand/SalviaBIoT_Wordmark_Compacto_Oscuro_Transparente.png"
+                      : "/brand/SalviaBIoT_Wordmark_Compacto_Claro_Transparente.png"
+                  }
+                  alt="SalviaBIoT"
+                  className="h-[68px] w-auto max-w-none scale-[1.18] object-contain transition-transform duration-300 group-hover:scale-[1.22]"
+                />
               </div>
+            ) : (
+              <img
+                src={
+                  temaEfectivo === "dark"
+                    ? "/brand/SalviaBIoT_Isotipo_Oscuro.svg"
+                    : "/brand/SalviaBIoT_Isotipo_Claro.svg"
+                }
+                alt="SalviaBIoT"
+                className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(16,185,129,0.2)] transition-transform duration-300 group-hover:scale-110"
+              />
             )}
           </button>
 
-          {modoMovil ? (
+          {modoMovil && (
             <button
               type="button"
               onClick={() => setMenuMovil(false)}
               aria-label="Cerrar menú lateral"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setColapsado((c) => !c)}
-              aria-label={
-                colapsado ? "Expandir barra lateral" : "Contraer barra lateral"
-              }
-              className="hidden h-7 w-7 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] lg:inline-flex"
-            >
-              {colapsado ? (
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              )}
             </button>
           )}
         </div>
 
         {/* Navegación por secciones */}
-        <nav aria-label="Navegación principal" className="space-y-5 px-2.5 py-4">
-          {GRUPOS.map((grupo) => {
+        <nav aria-label="Navegación principal" className="px-2.5 py-4">
+          {GRUPOS.map((grupo, idxGrupo) => {
             const items = NAV_ITEMS.filter((i) => i.grupo === grupo);
+            const esColapsadoDesktop = !modoMovil && colapsado;
             return (
-              <div key={grupo}>
-                {(modoMovil || !colapsado) && (
-                  <div className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--text-muted)]">
-                    {grupo}
+              <div key={grupo} className={idxGrupo > 0 ? "mt-4" : ""}>
+                {esColapsadoDesktop ? (
+                  idxGrupo > 0 && (
+                    <div
+                      aria-hidden="true"
+                      className="mx-auto mb-3.5 h-px w-8 bg-gradient-to-r from-transparent via-[var(--border-strong)] to-transparent"
+                    />
+                  )
+                ) : (
+                  <div className="mb-1.5 flex items-center gap-2 px-2.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--text-muted)]">
+                      {grupo}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="h-px flex-1 bg-[var(--border-subtle)]"
+                    />
                   </div>
                 )}
-                <ul className="space-y-1">
+                <ul className="space-y-1.5">
                   {items.map((item) => {
                     const activo = vistaActiva === item.id;
                     return (
@@ -252,18 +269,62 @@ export function AppShell({ children }: { children: ReactNode }) {
                             setMenuMovil(false);
                           }}
                           aria-current={activo ? "page" : undefined}
-                          title={!modoMovil && colapsado ? item.etiqueta : undefined}
-                          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors ${
-                            !modoMovil && colapsado ? "justify-center" : ""
+                          aria-label={esColapsadoDesktop ? item.etiqueta : undefined}
+                          style={
+                            activo
+                              ? {
+                                  backgroundColor: `color-mix(in srgb, ${item.accentVar} 14%, transparent)`,
+                                  borderColor: `color-mix(in srgb, ${item.accentVar} 30%, transparent)`,
+                                }
+                              : undefined
+                          }
+                          className={`group relative flex w-full items-center gap-2.5 rounded-xl border px-2 py-1.5 text-sm transition-all duration-200 ease-out active:scale-[0.98] ${
+                            esColapsadoDesktop ? "justify-center px-1.5 py-1.5" : ""
                           } ${
                             activo
-                              ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]"
-                              : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                              ? "font-semibold text-[var(--text-primary)] shadow-xs"
+                              : "border-transparent font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                           }`}
                         >
-                          {item.icono}
-                          {(modoMovil || !colapsado) && (
-                            <span className="truncate">{item.etiqueta}</span>
+                          {activo && !esColapsadoDesktop && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-all duration-200"
+                              style={{ backgroundColor: item.accentVar }}
+                            />
+                          )}
+                          <span
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 group-hover:scale-110"
+                            style={{
+                              color: item.accentVar,
+                              backgroundColor: activo
+                                ? `color-mix(in srgb, ${item.accentVar} 20%, transparent)`
+                                : `color-mix(in srgb, ${item.accentVar} 11%, transparent)`,
+                              boxShadow: activo
+                                ? `0 0 12px color-mix(in srgb, ${item.accentVar} 22%, transparent)`
+                                : undefined,
+                            }}
+                          >
+                            {item.icono}
+                          </span>
+                          {!esColapsadoDesktop && (
+                            <span className="truncate transition-transform duration-200 group-hover:translate-x-0.5">
+                              {item.etiqueta}
+                            </span>
+                          )}
+
+                          {/* Tooltip elegante en modo contraído */}
+                          {esColapsadoDesktop && (
+                            <span
+                              role="tooltip"
+                              className="pointer-events-none absolute left-[calc(100%+12px)] top-1/2 z-50 flex -translate-y-1/2 translate-x-1 items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] opacity-0 shadow-xl transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
+                            >
+                              <span
+                                className="h-2 w-2 rounded-full"
+                                style={{ backgroundColor: item.accentVar }}
+                              />
+                              {item.etiqueta}
+                            </span>
                           )}
                         </button>
                       </li>
@@ -315,10 +376,28 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Sidebar Escritorio */}
       <aside
-        className={`hidden shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-200 lg:block ${
-          colapsado ? "w-[68px]" : "w-[232px]"
+        className={`relative z-20 hidden shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
+          colapsado ? "w-[76px]" : "w-[244px]"
         }`}
       >
+        {/* Botón lateral flotante sobre el borde derecho (no compite con el logo) */}
+        <button
+          type="button"
+          onClick={() => setColapsado((c) => !c)}
+          aria-label={
+            colapsado ? "Expandir barra lateral" : "Contraer barra lateral"
+          }
+          title={colapsado ? "Expandir barra lateral" : "Contraer barra lateral"}
+          className="absolute -right-3 top-[26px] z-30 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-md transition-all duration-200 hover:scale-110 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] active:scale-95"
+        >
+          <ChevronLeft
+            className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              colapsado ? "rotate-180" : "rotate-0"
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+
         {renderSidebarContenido(false)}
       </aside>
 
@@ -338,8 +417,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Columna Principal */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Topbar 56px */}
-        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 sm:px-6">
+        {/* Topbar 72px (alineada exactamente con la cabecera de la sidebar) */}
+        <header className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -434,14 +513,23 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-controls="conectividad-panel"
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    (resumenRadar?.criticas ?? 0) > 0
-                      ? "bg-[var(--status-critical)]"
-                      : "bg-[var(--status-optimal)]"
-                  }`}
-                  aria-hidden="true"
-                />
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  {(resumenRadar?.criticas ?? 0) === 0 && (
+                    <span
+                      className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-65"
+                      style={{ backgroundColor: "var(--telemetry-live-led)" }}
+                    />
+                  )}
+                  <span
+                    className="relative inline-flex h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor:
+                        (resumenRadar?.criticas ?? 0) > 0
+                          ? "var(--status-critical)"
+                          : "var(--telemetry-live-led)",
+                    }}
+                  />
+                </span>
                 <Wifi className="h-3.5 w-3.5 text-[var(--text-secondary)]" aria-hidden="true" />
                 <span className="hidden sm:inline">Estado</span>
               </button>
@@ -527,10 +615,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={alternarTemaRapido}
               aria-label={
                 temaEfectivo === "dark"
-                  ? "Cambiar a modo claro Field Daylight"
-                  : "Cambiar a modo oscuro Obsidian Canopy"
+                  ? "Cambiar a modo claro Editorial Clean"
+                  : "Cambiar a modo oscuro Obsidiana Bio-Tech"
               }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
             >
               {temaEfectivo === "dark" ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -547,7 +635,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           tabIndex={-1}
           className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6"
         >
-          <div className="mx-auto max-w-[1440px]">{children}</div>
+          <div key={vistaActiva} className="page-enter mx-auto max-w-[1440px]">
+            {children}
+          </div>
         </main>
       </div>
 

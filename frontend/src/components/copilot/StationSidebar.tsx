@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Cpu, Globe2, Search } from "lucide-react";
 import { SeveridadBadge } from "../common/Badge";
 import { formatearNumero } from "../../lib/formatters";
@@ -70,7 +70,7 @@ export function StationSidebar({
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Filtrar nodo o módulo…"
           aria-label="Filtrar canales de Mandarino"
-          className="h-8 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-2.5 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#f5b041] focus:outline-none"
+          className="h-8 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-2.5 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--mandarino-highlight)] focus:outline-none"
         />
       </div>
 
@@ -81,7 +81,7 @@ export function StationSidebar({
             <button
               type="button"
               onClick={() => setAbiertoGlobal((prev) => !prev)}
-              className="flex w-full items-center justify-between px-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[#f5b041]"
+              className="flex w-full items-center justify-between px-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--mandarino-highlight)]"
             >
               <span>🌎 Ecosistema Global</span>
               {abiertoGlobal ? (
@@ -98,13 +98,13 @@ export function StationSidebar({
                 className={`w-full rounded-xl border p-3 text-left transition-all ${
                   canalActivo === "general"
                     ? "border-[#f97316] bg-[var(--mandarino-soft)] shadow-sm"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[#f5b041]/50"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[color-mix(in_srgb,var(--mandarino-highlight)_50%,transparent)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
                     <Globe2
-                      className="h-3.5 w-3.5 text-[#f5b041]"
+                      className="h-3.5 w-3.5 text-[var(--mandarino-highlight)]"
                       aria-hidden="true"
                     />
                     Asistente Global SalviaBIoT
@@ -128,7 +128,7 @@ export function StationSidebar({
           <button
             type="button"
             onClick={() => setAbiertoNodos((prev) => !prev)}
-            className="flex w-full items-center justify-between px-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[#2ecc71]"
+            className="flex w-full items-center justify-between px-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--domain-salvia)]"
           >
             <span>📍 Nodos Físicos ({estacionesFiltradas.length})</span>
             {abiertoNodos ? (
@@ -160,10 +160,10 @@ export function StationSidebar({
                     radar?.severidad === "critico"
                       ? "bg-[#ef4444]"
                       : tieneAlerta
-                      ? "bg-[#f5b041]"
+                      ? "bg-[var(--mandarino-highlight)]"
                       : radar?.severidad === "sin_datos"
                       ? "bg-[var(--text-muted)]"
-                      : "bg-[#2ecc71]";
+                      : "bg-[var(--domain-salvia)]";
 
                   return (
                     <button
@@ -173,7 +173,7 @@ export function StationSidebar({
                       className={`w-full rounded-xl border p-3 text-left transition-all ${
                         activo
                           ? "border-[#f97316] bg-[var(--mandarino-soft)] shadow-sm"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[#2ecc71]/45"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[color-mix(in_srgb,var(--domain-salvia)_45%,transparent)]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -188,7 +188,7 @@ export function StationSidebar({
                             <Cpu
                               className={`h-3.5 w-3.5 shrink-0 ${
                                 activo
-                                  ? "text-[#fb923c]"
+                                  ? "text-[var(--mandarino-ink)]"
                                   : "text-[var(--text-muted)]"
                               }`}
                               aria-hidden="true"
@@ -212,11 +212,11 @@ export function StationSidebar({
                         <div className="mt-2 flex items-center justify-between gap-2">
                           <SeveridadBadge severidad={radar.severidad} />
                           {radar.alertas_activas > 0 ? (
-                            <span className="text-[10px] font-semibold text-[#f5b041]">
+                            <span className="text-[10px] font-semibold text-[var(--mandarino-highlight)]">
                               {radar.alertas_activas} alerta(s)
                             </span>
                           ) : (
-                            <span className="text-[10px] text-[#2ecc71]">
+                            <span className="text-[10px] text-[var(--domain-salvia)]">
                               {formatearNumero(radar.completitud_24h_pct, 0, "%")}
                             </span>
                           )}
