@@ -2,9 +2,9 @@
 
 import pytest
 
-from aquaterra.application.servicios import ServicioParcelas
-from aquaterra.core.domain import ErrorValidacion, TipoSuelo
-from aquaterra.core.domain.validadores import validar_datos_parcela
+from salviabiot.application.servicios import ServicioParcelas
+from salviabiot.core.domain import ErrorValidacion, TipoSuelo
+from salviabiot.core.domain.validadores import validar_datos_parcela
 from tests.conftest import campos_parcela
 
 

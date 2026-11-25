@@ -8,7 +8,7 @@ $Raiz = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $Raiz
 
 $Python = Join-Path $Raiz ".venv\Scripts\python.exe"
-$Icono = Join-Path $Raiz "aquaterra\ui\assets\salviabiot.ico"
+$Icono = Join-Path $Raiz "salviabiot\ui\assets\salviabiot.ico"
 $FrontendDir = Join-Path $Raiz "frontend"
 
 # 1. Asegurar iconos y build fresco de frontend/dist
@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) {
     --name "SalviaBIoT" `
     --icon "$Icono" `
     --add-data "frontend/dist;frontend/dist" `
-    --add-data "aquaterra/ui/assets;aquaterra/ui/assets" `
+    --add-data "salviabiot/ui/assets;salviabiot/ui/assets" `
     --collect-all "webview" `
     --collect-all "uvicorn" `
     --collect-all "fastapi" `

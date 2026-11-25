@@ -6,22 +6,22 @@ from pathlib import Path
 
 import pytest
 
-from aquaterra.application.contenedor import construir_contenedor
-from aquaterra.config import Configuracion
-from aquaterra.core.domain import DatosParcela, EventoEstacion, TipoSuelo
-from aquaterra.infrastructure.clima import (
+from salviabiot.application.contenedor import construir_contenedor
+from salviabiot.config import Configuracion
+from salviabiot.core.domain import DatosParcela, EventoEstacion, TipoSuelo
+from salviabiot.infrastructure.clima import (
     LATITUD_UTP_PEREIRA,
     LONGITUD_UTP_PEREIRA,
     parsear_respuesta_open_meteo,
 )
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEventosEstacion,
     RepositorioLecturas,
     RepositorioParcelas,
     RepositorioPronosticoClima,
 )
-from aquaterra.infrastructure.ia import ConfiguracionIA
-from aquaterra.infrastructure.iot_ingest.serial_gateway import decodificar_linea_gateway
+from salviabiot.infrastructure.ia import ConfiguracionIA
+from salviabiot.infrastructure.iot_ingest.serial_gateway import decodificar_linea_gateway
 
 
 def test_decodificar_tramas_gateway_nrf24_y_terrabit_v1() -> None:
@@ -152,7 +152,7 @@ def test_sincronizacion_ubidots_incremental_y_clima_con_clientes_simulados(
             def descargar_lecturas_estacion(
                 self, estacion, *, desde_epoch=None, page_size=100, variables_override=None
             ):
-                from aquaterra.infrastructure.iot_ingest.adaptadores import parsear_payload_ubidots
+                from salviabiot.infrastructure.iot_ingest.adaptadores import parsear_payload_ubidots
 
                 lecturas = parsear_payload_ubidots(
                     {

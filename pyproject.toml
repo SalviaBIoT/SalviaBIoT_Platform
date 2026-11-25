@@ -19,14 +19,14 @@ dependencies = [
 ]
 
 [project.scripts]
-aquaterra = "aquaterra.desktop:ejecutar"
-aquaterra-legacy = "aquaterra.ui.app:ejecutar"
+salviabiot = "salviabiot.desktop:ejecutar"
+salviabiot-legacy = "salviabiot.ui.app:ejecutar"
 
 [tool.setuptools.packages.find]
-include = ["aquaterra*"]
+include = ["salviabiot*"]
 
 [tool.setuptools.package-data]
-"aquaterra.ui" = ["assets/*.png"]
+"salviabiot.ui" = ["assets/*.png"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

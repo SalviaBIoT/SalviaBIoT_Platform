@@ -18,7 +18,7 @@ $ErrorActionPreference = "Stop"
 
 $Raiz = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $PythonW = Join-Path $Raiz ".venv\Scripts\pythonw.exe"
-$Icono = Join-Path $Raiz "aquaterra\ui\assets\salviabiot.ico"
+$Icono = Join-Path $Raiz "salviabiot\ui\assets\salviabiot.ico"
 
 if (-not (Test-Path $PythonW)) {
     throw "No se encontro pythonw.exe en '$PythonW'. Verifica el entorno virtual .venv."
@@ -75,19 +75,19 @@ foreach ($obsoleto in @(
 # 1. Acceso directo nativo principal (PyWebView, sin consola negra, atajo Ctrl+Alt+A)
 New-AquaTerraShortcut `
     -RutaLnk (Join-Path $Escritorio "SalviaBIoT.lnk") `
-    -Argumentos "-m aquaterra" `
+    -Argumentos "-m salviabiot" `
     -Descripcion "SalviaBIoT v6.0 · Telemetria Biologica y Control Hidraulico" `
     -Hotkey "Ctrl+Alt+A"
 
 New-AquaTerraShortcut `
     -RutaLnk (Join-Path $MenuInicio "SalviaBIoT.lnk") `
-    -Argumentos "-m aquaterra" `
+    -Argumentos "-m salviabiot" `
     -Descripcion "SalviaBIoT v6.0 · Telemetria Biologica y Control Hidraulico"
 
 if ($IncluirModoWeb) {
     New-AquaTerraShortcut `
         -RutaLnk (Join-Path $Escritorio "SalviaBIoT (Web).lnk") `
-        -Argumentos "-m aquaterra --web" `
+        -Argumentos "-m salviabiot --web" `
         -Descripcion "SalviaBIoT v6.0 · Modo Navegador / PWA (127.0.0.1:8765)"
 }
 
@@ -95,6 +95,6 @@ if ($RegistrarAutoInicioWeb) {
     $StartupDir = [Environment]::GetFolderPath("Startup")
     New-AquaTerraShortcut `
         -RutaLnk (Join-Path $StartupDir "SalviaBIoT API.lnk") `
-        -Argumentos "-m uvicorn aquaterra.api.app:crear_app --factory --host 127.0.0.1 --port 8765" `
+        -Argumentos "-m uvicorn salviabiot.api.app:crear_app --factory --host 127.0.0.1 --port 8765" `
         -Descripcion "Servidor local silencioso para PWA SalviaBIoT"
 }

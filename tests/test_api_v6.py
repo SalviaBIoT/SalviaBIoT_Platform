@@ -6,13 +6,13 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from aquaterra.api import crear_app
-from aquaterra.application.contenedor import Contenedor
-from aquaterra.config import Configuracion
-from aquaterra.core.domain import Rol, TipoEstacion
-from aquaterra.infrastructure.db.repositorios import RepositorioUsuarios
-from aquaterra.infrastructure.ia import ConfiguracionIA, OrquestadorIA
-from aquaterra.infrastructure.seguridad import generar_hash
+from salviabiot.api import crear_app
+from salviabiot.application.contenedor import Contenedor
+from salviabiot.config import Configuracion
+from salviabiot.core.domain import Rol, TipoEstacion
+from salviabiot.infrastructure.db.repositorios import RepositorioUsuarios
+from salviabiot.infrastructure.ia import ConfiguracionIA, OrquestadorIA
+from salviabiot.infrastructure.seguridad import generar_hash
 from tests.conftest import ITERACIONES_TEST
 
 
@@ -271,7 +271,7 @@ def test_api_flujo_completo_estaciones_parcelas_riego_copiloto_y_hardware(db, tm
 
 
 def test_sesion_persiste_tras_reinicio_de_app_y_estado_wal(tmp_path: Path) -> None:
-    from aquaterra.infrastructure.db import abrir_conexion, aplicar_migraciones
+    from salviabiot.infrastructure.db import abrir_conexion, aplicar_migraciones
 
     ruta_db = tmp_path / "persistencia.db"
     conn1 = abrir_conexion(ruta_db)

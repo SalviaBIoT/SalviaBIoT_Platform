@@ -16,9 +16,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from aquaterra.config import Configuracion  # noqa: E402
-from aquaterra.infrastructure.db import abrir_conexion, aplicar_migraciones  # noqa: E402
-from aquaterra.infrastructure.legacy.migrador_v32 import migrar_semilla_v32  # noqa: E402
+from salviabiot.config import Configuracion  # noqa: E402
+from salviabiot.infrastructure.db import abrir_conexion, aplicar_migraciones  # noqa: E402
+from salviabiot.infrastructure.legacy.migrador_v32 import migrar_semilla_v32  # noqa: E402
 
 
 def main() -> int:

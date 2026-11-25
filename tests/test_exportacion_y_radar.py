@@ -7,22 +7,22 @@ from pathlib import Path
 
 import pytest
 
-from aquaterra.application import (
+from salviabiot.application import (
     AnalyticsAndExportService,
     DecisionAndControlService,
     ServicioParcelas,
     ServicioRiego,
     StationDiscoveryService,
 )
-from aquaterra.core.analitica import NivelSeveridadPulso
-from aquaterra.core.domain import EventoEstacion, TipoEstacion
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.core.analitica import NivelSeveridadPulso
+from salviabiot.core.domain import EventoEstacion, TipoEstacion
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEstaciones,
     RepositorioEventosEstacion,
     RepositorioLecturas,
 )
-from aquaterra.infrastructure.exportacion import HojaCalculo, escribir_libro_xlsx, leer_hojas_xlsx
-from aquaterra.infrastructure.iot_ingest import parsear_csv_nodo_inti, parsear_csv_sigatoka
+from salviabiot.infrastructure.exportacion import HojaCalculo, escribir_libro_xlsx, leer_hojas_xlsx
+from salviabiot.infrastructure.iot_ingest import parsear_csv_nodo_inti, parsear_csv_sigatoka
 from tests.conftest import campos_parcela
 
 

@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from aquaterra.core.agronomia.hidrico import decidir_riego
-from aquaterra.core.agronomia.psicrometria import ZonaVPD, clasificar_vpd, presion_saturacion_kpa, vpd_kpa
+from salviabiot.core.agronomia.hidrico import decidir_riego
+from salviabiot.core.agronomia.psicrometria import ZonaVPD, clasificar_vpd, presion_saturacion_kpa, vpd_kpa
 
 
 def test_tetens_valores_de_referencia_fao56():

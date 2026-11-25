@@ -1,7 +1,8 @@
 # Centro de Ingeniería (`DEVELOP/`) — SalviaBIoT
 
-**Proyecto:** SalviaBIoT (`v6.0.1`) — Biological Internet of Things & TerraBit Station  
+**Proyecto:** SalviaBIoT Platform (`v6.1.0`) — Biological Internet of Things & TerraBit Station  
 **Autor y Arquitecto:** Daniel Felipe Duque Lizarralde  
+**Checkpoint Maestro de Empresa:** `C:\Users\danie\Documents\1. SalviaBIoT\05_CENTRO_REPORTES_Y_TRAZABILIDAD\00_CHECKPOINT_Y_HORIZONTE_SALVIABIOT.md`
 
 ---
 

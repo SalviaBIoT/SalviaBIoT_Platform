@@ -2,10 +2,10 @@
 
 import pytest
 
-from aquaterra.application.servicios import ServicioAutenticacion
-from aquaterra.core.domain import ErrorAutenticacion
-from aquaterra.infrastructure.db.repositorios import RepositorioAuditoria, RepositorioUsuarios
-from aquaterra.infrastructure.seguridad import generar_hash, requiere_rehash, verificar_clave
+from salviabiot.application.servicios import ServicioAutenticacion
+from salviabiot.core.domain import ErrorAutenticacion
+from salviabiot.infrastructure.db.repositorios import RepositorioAuditoria, RepositorioUsuarios
+from salviabiot.infrastructure.seguridad import generar_hash, requiere_rehash, verificar_clave
 from tests.conftest import ITERACIONES_TEST
 
 

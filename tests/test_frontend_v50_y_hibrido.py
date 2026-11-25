@@ -6,10 +6,10 @@ import urllib.error
 
 import pytest
 
-from aquaterra.application.contenedor import construir_contenedor
-from aquaterra.config import Configuracion, cargar_env_local
-from aquaterra.core.domain import ErrorPermiso, Rol, TipoEstacion
-from aquaterra.ui.tema import TEMA_CLARO, TEMA_OSCURO
+from salviabiot.application.contenedor import construir_contenedor
+from salviabiot.config import Configuracion, cargar_env_local
+from salviabiot.core.domain import ErrorPermiso, Rol, TipoEstacion
+from salviabiot.ui.tema import TEMA_CLARO, TEMA_OSCURO
 
 
 def test_hibrido_offline_degrada_sin_excepciones(tmp_path) -> None:
@@ -110,10 +110,10 @@ def test_app_shell_v5_todas_las_vistas_y_tema_dual(tmp_path) -> None:
     except tk.TclError:
         pytest.skip("Sin entorno gráfico disponible")
 
-    from aquaterra.ui.app import AplicacionMatrix
-    from aquaterra.ui.views.config_view import VistaConfiguracion
-    from aquaterra.ui.views.copiloto_view import VistaCopiloto
-    from aquaterra.ui.views.hardware_view import VistaHardware
+    from salviabiot.ui.app import AplicacionMatrix
+    from salviabiot.ui.views.config_view import VistaConfiguracion
+    from salviabiot.ui.views.copiloto_view import VistaCopiloto
+    from salviabiot.ui.views.hardware_view import VistaHardware
 
     c = construir_contenedor(Configuracion(ruta_db=tmp_path / "shell.db"))
     app = AplicacionMatrix(c)

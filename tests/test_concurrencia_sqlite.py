@@ -10,10 +10,10 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from aquaterra.application.contenedor import Contenedor, construir_contenedor
-from aquaterra.config import Configuracion
-from aquaterra.core.domain import TipoEstacion, TipoSuelo
-from aquaterra.infrastructure.ia import ConfiguracionIA, OrquestadorIA
+from salviabiot.application.contenedor import Contenedor, construir_contenedor
+from salviabiot.config import Configuracion
+from salviabiot.core.domain import TipoEstacion, TipoSuelo
+from salviabiot.infrastructure.ia import ConfiguracionIA, OrquestadorIA
 
 
 def test_concurrencia_multihilo_narrar_y_notificar(tmp_path: Path) -> None:

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from aquaterra.application import NodePulseService
-from aquaterra.core import tiempo
-from aquaterra.core.analitica import (
+from salviabiot.application import NodePulseService
+from salviabiot.core import tiempo
+from salviabiot.core.analitica import (
     NivelSeveridadPulso,
     TendenciaVariable,
     calcular_ventana_movil_memoria,
@@ -16,13 +16,13 @@ from aquaterra.core.analitica import (
     tasa_cambio_por_hora,
     tiempo_hasta_umbral_horas,
 )
-from aquaterra.core.domain import EventoEstacion, LecturaSensor, TipoEstacion
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.core.domain import EventoEstacion, LecturaSensor, TipoEstacion
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEstaciones,
     RepositorioEventosEstacion,
     RepositorioLecturas,
 )
-from aquaterra.infrastructure.iot_ingest import (
+from salviabiot.infrastructure.iot_ingest import (
     parsear_csv_conservacion,
     parsear_csv_nodo_inti,
     parsear_csv_sigatoka,

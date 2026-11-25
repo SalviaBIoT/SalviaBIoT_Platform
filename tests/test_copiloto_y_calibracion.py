@@ -7,26 +7,26 @@ from pathlib import Path
 
 import pytest
 
-from aquaterra.application.contenedor import construir_contenedor
-from aquaterra.application.copiloto_servicio import CalibrationCopilotService
-from aquaterra.config import Configuracion
-from aquaterra.core.copiloto import (
+from salviabiot.application.contenedor import construir_contenedor
+from salviabiot.application.copiloto_servicio import CalibrationCopilotService
+from salviabiot.config import Configuracion
+from salviabiot.core.copiloto import (
     ContextoDiagnosticoCopiloto,
     PropuestaCopiloto,
     auditar_y_acotar_ajustes,
 )
-from aquaterra.core.domain.entidades import (
+from salviabiot.core.domain.entidades import (
     DatosParcela,
     LecturaSensor,
     TipoEstacion,
     TipoSuelo,
 )
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEstaciones,
     RepositorioLecturas,
     RepositorioParcelas,
 )
-from aquaterra.infrastructure.ia import (
+from salviabiot.infrastructure.ia import (
     MODELO_GEMINI_POR_DEFECTO,
     ConfiguracionIA,
     normalizar_modelo_gemini,
@@ -302,7 +302,7 @@ def test_reparacion_timestamps_rtc_y_sincronizacion_humedad_parcela(tmp_path: Pa
 
 def test_mandarino_saludo_conversacional_y_modo_tecnico() -> None:
     """Verifica que Mandarino responda con calidez a saludos sin disparar auditorías frías."""
-    from aquaterra.core.copiloto.asesor_reglas import AsesorDeterministaCopiloto
+    from salviabiot.core.copiloto.asesor_reglas import AsesorDeterministaCopiloto
 
     asesor = AsesorDeterministaCopiloto()
     ctx_saludo = ContextoDiagnosticoCopiloto(
@@ -357,7 +357,7 @@ def test_segmentacion_estricta_general_vs_estacion_y_contexto_global(
 
 def test_memoria_multiturno_segmentada_y_circuit_breaker_cuota(tmp_path: Path) -> None:
     """Verifica memoria de turnos aislada por hilo y cooldown ante error 429 de Gemini."""
-    from aquaterra.infrastructure.ia.proveedores import (
+    from salviabiot.infrastructure.ia.proveedores import (
         OrquestadorIA,
         _es_error_cuota_gemini,
     )
@@ -408,7 +408,7 @@ def test_memoria_multiturno_segmentada_y_circuit_breaker_cuota(tmp_path: Path) -
 
 def test_prompt_modo_ligero_vs_tecnico() -> None:
     """Verifica que los saludos omitan parámetros numéricos de calibración (two-tier)."""
-    from aquaterra.core.copiloto.contratos_ia import (
+    from salviabiot.core.copiloto.contratos_ia import (
         construir_prompt_contexto_copiloto,
         es_consulta_ligera,
     )
@@ -437,14 +437,14 @@ def test_prompt_modo_ligero_vs_tecnico() -> None:
 
 def test_mandarino_inyecta_clima_open_meteo_y_evita_texto_generico(tmp_path: Path) -> None:
     """Verifica enlace climático Open-Meteo al Copiloto y supresión de relleno genérico."""
-    from aquaterra.core import tiempo
-    from aquaterra.core.copiloto.contratos_ia import (
+    from salviabiot.core import tiempo
+    from salviabiot.core.copiloto.contratos_ia import (
         construir_prompt_contexto_copiloto,
         es_consulta_ligera,
     )
-    from aquaterra.core.domain.entidades import PuntoPronosticoClima
-    from aquaterra.infrastructure.db.repositorios import RepositorioPronosticoClima
-    from aquaterra.infrastructure.ia.proveedores import OrquestadorIA
+    from salviabiot.core.domain.entidades import PuntoPronosticoClima
+    from salviabiot.infrastructure.db.repositorios import RepositorioPronosticoClima
+    from salviabiot.infrastructure.ia.proveedores import OrquestadorIA
 
     assert es_consulta_ligera("¿Qué tal está el clima hoy?") is False
 

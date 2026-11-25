@@ -2,13 +2,13 @@
 
 import pytest
 
-from aquaterra.core.domain import TipoEstacion
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.core.domain import TipoEstacion
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEstaciones,
     RepositorioEventosEstacion,
     RepositorioLecturas,
 )
-from aquaterra.infrastructure.iot_ingest import (
+from salviabiot.infrastructure.iot_ingest import (
     EPOCH_MINIMO_VALIDO,
     parsear_csv_conservacion,
     parsear_csv_nodo_inti,

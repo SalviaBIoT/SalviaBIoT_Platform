@@ -5,10 +5,10 @@ from datetime import date
 
 import pytest
 
-from aquaterra.application.servicios import ServicioMonitor, ServicioParcelas, ServicioRiego
-from aquaterra.core.domain import EntidadNoEncontrada, ErrorPermiso, ErrorValidacion
-from aquaterra.infrastructure.db.esquema import VERSION_ESQUEMA, aplicar_migraciones, version_actual
-from aquaterra.infrastructure.db.repositorios import RepositorioAuditoria, RepositorioRiegos
+from salviabiot.application.servicios import ServicioMonitor, ServicioParcelas, ServicioRiego
+from salviabiot.core.domain import EntidadNoEncontrada, ErrorPermiso, ErrorValidacion
+from salviabiot.infrastructure.db.esquema import VERSION_ESQUEMA, aplicar_migraciones, version_actual
+from salviabiot.infrastructure.db.repositorios import RepositorioAuditoria, RepositorioRiegos
 from tests.conftest import campos_parcela
 
 

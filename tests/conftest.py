@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from aquaterra.core.domain import Rol, Usuario
-from aquaterra.infrastructure.db import abrir_conexion, aplicar_migraciones
-from aquaterra.infrastructure.db.repositorios import RepositorioUsuarios
-from aquaterra.infrastructure.seguridad import generar_hash
+from salviabiot.core.domain import Rol, Usuario
+from salviabiot.infrastructure.db import abrir_conexion, aplicar_migraciones
+from salviabiot.infrastructure.db.repositorios import RepositorioUsuarios
+from salviabiot.infrastructure.seguridad import generar_hash
 
 RAIZ = Path(__file__).resolve().parent.parent
 SEMILLA_V32 = RAIZ / "legacy" / "aquautp_v3.2" / "data"

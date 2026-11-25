@@ -2,7 +2,7 @@ from datetime import date, time
 
 import pytest
 
-from aquaterra.core import tiempo
+from salviabiot.core import tiempo
 
 
 def test_iso_lleva_desfase_colombia():

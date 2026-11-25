@@ -6,9 +6,9 @@ from datetime import date
 
 import pytest
 
-from aquaterra.application import DecisionAndControlService, ServicioParcelas, ServicioRiego
-from aquaterra.core import tiempo
-from aquaterra.core.control import (
+from salviabiot.application import DecisionAndControlService, ServicioParcelas, ServicioRiego
+from salviabiot.core import tiempo
+from salviabiot.core.control import (
     AccionRecomendadaRiego,
     CodigoCandado,
     ContextoSeguridadRiego,
@@ -16,7 +16,7 @@ from aquaterra.core.control import (
     diagnosticar_salud_bomba,
     evaluar_incidencia_riego,
 )
-from aquaterra.core.domain import (
+from salviabiot.core.domain import (
     DiagnosticoMecanicoBomba,
     EfectividadRiego,
     ErrorPermiso,
@@ -27,7 +27,7 @@ from aquaterra.core.domain import (
     TipoEstacion,
     TipoSuelo,
 )
-from aquaterra.infrastructure.db.repositorios import (
+from salviabiot.infrastructure.db.repositorios import (
     RepositorioEstaciones,
     RepositorioLecturas,
     RepositorioPronosticoClima,

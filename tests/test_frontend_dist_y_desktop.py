@@ -7,11 +7,11 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from aquaterra import __version__
-from aquaterra.api import crear_app
-from aquaterra.application.contenedor import construir_contenedor
-from aquaterra.config import Configuracion
-from aquaterra.desktop import ServidorLocalEmbebido, buscar_puerto_libre, parsear_argumentos
+from salviabiot import __version__
+from salviabiot.api import crear_app
+from salviabiot.application.contenedor import construir_contenedor
+from salviabiot.config import Configuracion
+from salviabiot.desktop import ServidorLocalEmbebido, buscar_puerto_libre, parsear_argumentos
 
 
 def test_fastapi_sirve_frontend_dist_y_protege_rutas_api(tmp_path: Path) -> None:

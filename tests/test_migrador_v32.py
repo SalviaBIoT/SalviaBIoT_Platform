@@ -2,10 +2,10 @@
 
 import pytest
 
-from aquaterra.application.servicios import ServicioAutenticacion, ServicioMonitor
-from aquaterra.core.domain import Rol
-from aquaterra.infrastructure.db.repositorios import RepositorioParcelas, RepositorioRiegos
-from aquaterra.infrastructure.legacy.migrador_v32 import migrar_semilla_v32
+from salviabiot.application.servicios import ServicioAutenticacion, ServicioMonitor
+from salviabiot.core.domain import Rol
+from salviabiot.infrastructure.db.repositorios import RepositorioParcelas, RepositorioRiegos
+from salviabiot.infrastructure.legacy.migrador_v32 import migrar_semilla_v32
 from tests.conftest import ITERACIONES_TEST, SEMILLA_V32
 
 

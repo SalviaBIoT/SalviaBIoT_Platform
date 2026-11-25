@@ -13,8 +13,8 @@ from datetime import date
 
 import pytest
 
-from aquaterra.application.contenedor import construir_contenedor
-from aquaterra.config import Configuracion
+from salviabiot.application.contenedor import construir_contenedor
+from salviabiot.config import Configuracion
 
 pytestmark = pytest.mark.gui
 
@@ -27,7 +27,7 @@ def app(tmp_path):
     except tk.TclError:
         pytest.skip("Sin entorno gráfico disponible")
 
-    from aquaterra.ui.app import AplicacionMatrix
+    from salviabiot.ui.app import AplicacionMatrix
 
     contenedor = construir_contenedor(Configuracion(ruta_db=tmp_path / "ui.db"))
     aplicacion = AplicacionMatrix(contenedor)
@@ -46,8 +46,8 @@ def _iniciar(app, usuario="admin", clave="1234"):
 
 
 def test_flujo_completo_una_sola_raiz(app):
-    from aquaterra.ui.views.dashboard_view import VistaDashboard
-    from aquaterra.ui.views.login_view import VistaLogin
+    from salviabiot.ui.views.dashboard_view import VistaDashboard
+    from salviabiot.ui.views.login_view import VistaLogin
 
     assert isinstance(app._vista, VistaLogin)
     _iniciar(app)
